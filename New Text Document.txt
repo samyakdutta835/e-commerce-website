@@ -1,1 +1,0 @@
-completed the project upto home.jsx
