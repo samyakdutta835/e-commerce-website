@@ -2,3 +2,5 @@ completed the project upto home.jsx on 16/08/26
 
 
 completed upto categorycard.jsx on 17/08/26
+
+next ill start from shop.jsx today on 18/08/26
