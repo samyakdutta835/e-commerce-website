@@ -620,3 +620,19 @@
   }
 
 }
+
+
+.product-wishlist-button:hover {
+  color: #ff6b6b;
+
+  border-color: #ff6b6b;
+}
+
+
+.product-wishlist-button.active {
+  color: #ff4d6d;
+
+  border-color: #ff4d6d;
+
+  background-color: #fff1f3;
+}

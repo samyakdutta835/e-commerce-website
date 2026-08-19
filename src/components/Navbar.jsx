@@ -1,5 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+
+import { useCart } from "../context/CartContext";
+import { useWishlist } from "../context/WishlistContext";
+
 import {
   FaShoppingCart,
   FaHeart,
@@ -7,11 +11,16 @@ import {
   FaBars,
   FaTimes,
 } from "react-icons/fa";
+
 import { FiSearch } from "react-icons/fi";
 
 import "./Navbar.css";
 
 function Navbar() {
+  const { cartCount } = useCart();
+
+  const { wishlistCount } = useWishlist();
+
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => {
@@ -20,6 +29,7 @@ function Navbar() {
 
   return (
     <nav className="navbar">
+
       <div className="navbar-container">
 
         {/* Mobile Menu Button */}
@@ -31,33 +41,54 @@ function Navbar() {
           {menuOpen ? <FaTimes /> : <FaBars />}
         </button>
 
+
         {/* Logo */}
-        <Link to="/" className="navbar-logo" onClick={closeMenu}>
+        <Link
+          to="/"
+          className="navbar-logo"
+          onClick={closeMenu}
+        >
           ShopEase
         </Link>
 
+
         {/* Desktop Navigation */}
         <div className="navbar-links">
-          <Link to="/" className="navbar-link">
+
+          <Link
+            to="/"
+            className="navbar-link"
+          >
             Home
           </Link>
 
-          <Link to="/shop" className="navbar-link">
+          <Link
+            to="/shop"
+            className="navbar-link"
+          >
             Shop
           </Link>
+
         </div>
+
 
         {/* Search */}
         <div className="navbar-search">
+
           <input
             type="text"
             placeholder="Search products..."
           />
 
-          <button type="button" aria-label="Search">
+          <button
+            type="button"
+            aria-label="Search"
+          >
             <FiSearch />
           </button>
+
         </div>
+
 
         {/* Right Side Actions */}
         <div className="navbar-actions">
@@ -69,8 +100,14 @@ function Navbar() {
             aria-label="Wishlist"
           >
             <FaHeart className="navbar-icon" />
-            <span className="navbar-badge">0</span>
+
+            {wishlistCount > 0 && (
+              <span className="navbar-badge">
+                {wishlistCount}
+              </span>
+            )}
           </Link>
+
 
           {/* Cart */}
           <Link
@@ -79,16 +116,30 @@ function Navbar() {
             aria-label="Shopping cart"
           >
             <FaShoppingCart className="navbar-icon" />
-            <span className="navbar-badge">0</span>
+
+            {cartCount > 0 && (
+              <span className="navbar-badge">
+                {cartCount}
+              </span>
+            )}
+
           </Link>
 
+
           {/* Login */}
-          <Link to="/login" className="login-button">
+          <Link
+            to="/login"
+            className="login-button"
+          >
             <FaUser />
-            <span>Login</span>
+
+            <span>
+              Login
+            </span>
           </Link>
 
         </div>
+
 
         {/* Mobile Cart */}
         <Link
@@ -98,33 +149,67 @@ function Navbar() {
         >
           <FaShoppingCart />
 
-          <span className="mobile-cart-badge">0</span>
+          {cartCount > 0 && (
+            <span className="mobile-cart-badge">
+              {cartCount}
+            </span>
+          )}
+
         </Link>
 
       </div>
 
-      {/* Mobile Menu */}
-      <div className={`mobile-menu ${menuOpen ? "mobile-menu-open" : ""}`}>
 
-        <Link to="/" onClick={closeMenu}>
+      {/* Mobile Menu */}
+      <div
+        className={
+          `mobile-menu ${menuOpen
+            ? "mobile-menu-open"
+            : ""
+          }`
+        }
+      >
+
+        <Link
+          to="/"
+          onClick={closeMenu}
+        >
           Home
         </Link>
 
-        <Link to="/shop" onClick={closeMenu}>
+        <Link
+          to="/shop"
+          onClick={closeMenu}
+        >
           Shop
         </Link>
 
-        <Link to="/wishlist" onClick={closeMenu}>
+        <Link
+          to="/wishlist"
+          onClick={closeMenu}
+        >
           <FaHeart />
           Wishlist
         </Link>
 
-        <Link to="/login" onClick={closeMenu}>
+        <Link
+          to="/cart"
+          onClick={closeMenu}
+        >
+          <FaShoppingCart />
+          Cart
+        </Link>
+
+        <Link
+          to="/login"
+          onClick={closeMenu}
+        >
           <FaUser />
           Login
         </Link>
 
       </div>
+
     </nav>
   );
 }
