@@ -1,7 +1,7 @@
-import { Routes, Route } from "react-router-dom";
-
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+import {
+  Routes,
+  Route,
+} from "react-router-dom";
 
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
@@ -14,7 +14,11 @@ import Checkout from "./pages/Checkout";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+
 import "./App.css";
+
 
 function App() {
   return (
@@ -22,29 +26,54 @@ function App() {
 
       <Navbar />
 
-      <Routes>
+      <main className="main-content">
 
-        <Route path="/" element={<Home />} />
+        <Routes>
 
-        <Route path="/shop" element={<Shop />} />
+          <Route path="/" element={<Home />} />
 
-        <Route path="/product/:id" element={<Product />} />
+          <Route path="/shop" element={<Shop />} />
 
-        <Route path="/cart" element={<Cart />} />
+          <Route
+            path="/product/:id"
+            element={<Product />}
+          />
 
-        <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/cart" element={<Cart />} />
 
-        <Route path="/login" element={<Login />} />
+          <Route
+            path="/wishlist"
+            element={<Wishlist />}
+          />
 
-        <Route path="/register" element={<Register />} />
+          <Route
+            path="/login"
+            element={<Login />}
+          />
 
-        <Route path="/checkout" element={<Checkout />} />
+          <Route
+            path="/register"
+            element={<Register />}
+          />
 
-        <Route path="/profile" element={<Profile />} />
+          <Route
+            path="/checkout"
+            element={<Checkout />}
+          />
 
-        <Route path="*" element={<NotFound />} />
+          <Route
+            path="/profile"
+            element={<Profile />}
+          />
 
-      </Routes>
+          <Route
+            path="*"
+            element={<NotFound />}
+          />
+
+        </Routes>
+
+      </main>
 
       <Footer />
 

@@ -7,11 +7,16 @@ import App from "./App";
 import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import { AuthProvider } from "./context/AuthContext";
+import { OrderProvider } from "./context/OrderContext";
 
 import "./index.css";
 
-createRoot(document.getElementById("root")).render(
+
+createRoot(
+  document.getElementById("root")
+).render(
   <StrictMode>
+
     <BrowserRouter>
 
       <AuthProvider>
@@ -20,7 +25,11 @@ createRoot(document.getElementById("root")).render(
 
           <WishlistProvider>
 
-            <App />
+            <OrderProvider>
+
+              <App />
+
+            </OrderProvider>
 
           </WishlistProvider>
 
@@ -29,5 +38,6 @@ createRoot(document.getElementById("root")).render(
       </AuthProvider>
 
     </BrowserRouter>
+
   </StrictMode>
 );

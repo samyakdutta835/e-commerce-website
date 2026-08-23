@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
@@ -24,12 +24,22 @@ function Navbar() {
 
   const { user, logout } = useAuth();
 
+  const navigate = useNavigate();
+
   const { wishlistCount } = useWishlist();
 
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => {
     setMenuOpen(false);
+  };
+
+    const handleLogout = () => {
+    logout();
+
+    closeMenu();
+
+    navigate("/");
   };
 
   return (

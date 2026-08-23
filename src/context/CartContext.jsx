@@ -79,16 +79,22 @@ export function CartProvider({ children }) {
     0
   );
 
+    const clearCart = () => {
+    setCartItems([]);
+  };
+
+
   return (
     <CartContext.Provider
       value={{
         cartItems,
+        cartCount,
+        cartTotal,
         addToCart,
         removeFromCart,
         increaseQuantity,
         decreaseQuantity,
         cartCount,
-        cartTotal,
       }}
     >
       {children}
