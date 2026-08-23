@@ -4,6 +4,9 @@ import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 
+import { useAuth } from "../context/AuthContext";
+import { FaSignOutAlt } from "react-icons/fa";
+
 import {
   FaShoppingCart,
   FaHeart,
@@ -18,6 +21,8 @@ import "./Navbar.css";
 
 function Navbar() {
   const { cartCount } = useCart();
+
+  const { user, logout } = useAuth();
 
   const { wishlistCount } = useWishlist();
 
@@ -127,16 +132,39 @@ function Navbar() {
 
 
           {/* Login */}
-          <Link
-            to="/login"
-            className="login-button"
-          >
-            <FaUser />
+          {user ? (
+  <>
+    {/* Profile */}
+    <Link
+      to="/profile"
+      className="login-button"
+    >
+      <FaUser />
 
-            <span>
-              Login
-            </span>
-          </Link>
+      <span>Profile</span>
+    </Link>
+
+    {/* Logout */}
+    <button
+      type="button"
+      className="logout-button"
+      onClick={handleLogout}
+    >
+      <FaSignOutAlt />
+
+      <span>Logout</span>
+    </button>
+  </>
+) : (
+  <Link
+    to="/login"
+    className="login-button"
+  >
+    <FaUser />
+
+    <span>Login</span>
+  </Link>
+)}
 
         </div>
 
@@ -200,13 +228,33 @@ function Navbar() {
           Cart
         </Link>
 
-        <Link
-          to="/login"
-          onClick={closeMenu}
-        >
-          <FaUser />
-          Login
-        </Link>
+        {user ? (
+  <>
+    <Link
+      to="/profile"
+      onClick={closeMenu}
+    >
+      <FaUser />
+      Profile
+    </Link>
+
+    <button
+      type="button"
+      onClick={handleLogout}
+    >
+      <FaSignOutAlt />
+      Logout
+    </button>
+  </>
+) : (
+  <Link
+    to="/login"
+    onClick={closeMenu}
+  >
+    <FaUser />
+    Login
+  </Link>
+)}
 
       </div>
 
