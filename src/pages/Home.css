@@ -240,11 +240,9 @@
   gap: 40px;
 
   background:
-    linear-gradient(
-      135deg,
+    linear-gradient(135deg,
       #6c63ff,
-      #574fd6
-    );
+      #574fd6);
 
   border-radius: 20px;
 

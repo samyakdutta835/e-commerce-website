@@ -20,8 +20,7 @@
   border-radius: 18px;
 
   box-shadow:
-    0 10px 35px
-    rgba(0, 0, 0, 0.08);
+    0 10px 35px rgba(0, 0, 0, 0.08);
 }
 
 .register-page .auth-header {
@@ -73,10 +72,7 @@
   width: 100%;
 
   padding:
-    14px
-    15px
-    14px
-    45px;
+    14px 15px 14px 45px;
 
   border: 1px solid #ddd;
   border-radius: 10px;
@@ -92,8 +88,7 @@
   border-color: #6c63ff;
 
   box-shadow:
-    0 0 0 3px
-    rgba(108, 99, 255, 0.1);
+    0 0 0 3px rgba(108, 99, 255, 0.1);
 }
 
 .register-page .auth-submit-button {

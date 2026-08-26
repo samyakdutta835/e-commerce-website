@@ -84,11 +84,11 @@ function Product() {
   const discount =
     product.oldPrice
       ? Math.round(
-          (
-            (product.oldPrice - product.price) /
-            product.oldPrice
-          ) * 100
-        )
+        (
+          (product.oldPrice - product.price) /
+          product.oldPrice
+        ) * 100
+      )
       : 0;
 
 

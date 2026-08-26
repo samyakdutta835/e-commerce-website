@@ -47,10 +47,10 @@ export function CartProvider({ children }) {
         return currentItems.map((item) =>
           item.id === product.id
             ? {
-                ...item,
-                quantity:
-                  item.quantity + quantity,
-              }
+              ...item,
+              quantity:
+                item.quantity + quantity,
+            }
             : item
         );
       }
@@ -88,10 +88,10 @@ export function CartProvider({ children }) {
       currentItems.map((item) =>
         item.id === productId
           ? {
-              ...item,
-              quantity:
-                item.quantity + 1,
-            }
+            ...item,
+            quantity:
+              item.quantity + 1,
+          }
           : item
       )
     );
@@ -108,10 +108,10 @@ export function CartProvider({ children }) {
         .map((item) =>
           item.id === productId
             ? {
-                ...item,
-                quantity:
-                  item.quantity - 1,
-              }
+              ...item,
+              quantity:
+                item.quantity - 1,
+            }
             : item
         )
         .filter(

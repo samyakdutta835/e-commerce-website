@@ -136,9 +136,8 @@ function Shop() {
 
               <h2>
                 {searchQuery
-                  ? `Search Results for "${
-                      searchParams.get("search")
-                    }"`
+                  ? `Search Results for "${searchParams.get("search")
+                  }"`
                   : "All Products"}
               </h2>
 

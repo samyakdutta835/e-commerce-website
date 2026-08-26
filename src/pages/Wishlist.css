@@ -26,11 +26,9 @@
   padding: 60px 0;
 
   background:
-    linear-gradient(
-      135deg,
+    linear-gradient(135deg,
       #fff7f8,
-      #fff0f3
-    );
+      #fff0f3);
 
   text-align: center;
 }

@@ -30,7 +30,7 @@
   color: #6c63ff;
 }
 
-.checkout-container > h1 {
+.checkout-container>h1 {
   font-size: 32px;
   margin-bottom: 30px;
 }
@@ -119,8 +119,7 @@
   border-color: #6c63ff;
 
   box-shadow:
-    0 0 0 3px
-    rgba(108, 99, 255, 0.1);
+    0 0 0 3px rgba(108, 99, 255, 0.1);
 }
 
 .checkout-full-width {
@@ -399,7 +398,7 @@
     display: flex;
   }
 
-  .checkout-container > h1 {
+  .checkout-container>h1 {
     font-size: 27px;
   }
 }

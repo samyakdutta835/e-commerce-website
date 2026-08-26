@@ -64,9 +64,9 @@ function App() {
           />
 
           <Route
-  path="/order-success"
-  element={<OrderSuccess />}
-/>
+            path="/order-success"
+            element={<OrderSuccess />}
+          />
 
           <Route
             path="/profile"

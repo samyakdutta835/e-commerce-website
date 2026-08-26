@@ -222,11 +222,10 @@ function Navbar() {
       {/* MOBILE MENU */}
 
       <div
-        className={`mobile-menu ${
-          menuOpen
-            ? "mobile-menu-open"
-            : ""
-        }`}
+        className={`mobile-menu ${menuOpen
+          ? "mobile-menu-open"
+          : ""
+          }`}
       >
 
         <Link
