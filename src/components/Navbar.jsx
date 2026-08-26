@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+
+import {
+  Link,
+  useNavigate,
+} from "react-router-dom";
 
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
-
-import { useAuth } from "../context/AuthContext";
-import { FaSignOutAlt } from "react-icons/fa";
 
 import {
   FaShoppingCart,
@@ -19,35 +20,57 @@ import { FiSearch } from "react-icons/fi";
 
 import "./Navbar.css";
 
+
 function Navbar() {
   const { cartCount } = useCart();
 
-  const { user, logout } = useAuth();
+  const { wishlistCount } = useWishlist();
 
   const navigate = useNavigate();
 
-  const { wishlistCount } = useWishlist();
-
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const [searchTerm, setSearchTerm] = useState("");
+
+
+  // =========================
+  // CLOSE MOBILE MENU
+  // =========================
 
   const closeMenu = () => {
     setMenuOpen(false);
   };
 
-    const handleLogout = () => {
-    logout();
 
-    closeMenu();
+  // =========================
+  // HANDLE SEARCH
+  // =========================
 
-    navigate("/");
+  const handleSearch = (event) => {
+    event.preventDefault();
+
+    const search = searchTerm.trim();
+
+    if (search) {
+      navigate(
+        `/shop?search=${encodeURIComponent(search)}`
+      );
+    } else {
+      navigate("/shop");
+    }
+
+    setSearchTerm("");
   };
+
 
   return (
     <nav className="navbar">
 
       <div className="navbar-container">
 
-        {/* Mobile Menu Button */}
+
+        {/* MOBILE MENU BUTTON */}
+
         <button
           className="mobile-menu-button"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -57,7 +80,8 @@ function Navbar() {
         </button>
 
 
-        {/* Logo */}
+        {/* LOGO */}
+
         <Link
           to="/"
           className="navbar-logo"
@@ -67,7 +91,8 @@ function Navbar() {
         </Link>
 
 
-        {/* Desktop Navigation */}
+        {/* DESKTOP NAVIGATION */}
+
         <div className="navbar-links">
 
           <Link
@@ -87,33 +112,45 @@ function Navbar() {
         </div>
 
 
-        {/* Search */}
-        <div className="navbar-search">
+        {/* SEARCH */}
+
+        <form
+          className="navbar-search"
+          onSubmit={handleSearch}
+        >
 
           <input
             type="text"
             placeholder="Search products..."
+            value={searchTerm}
+            onChange={(event) =>
+              setSearchTerm(event.target.value)
+            }
           />
 
           <button
-            type="button"
+            type="submit"
             aria-label="Search"
           >
             <FiSearch />
           </button>
 
-        </div>
+        </form>
 
 
-        {/* Right Side Actions */}
+        {/* RIGHT SIDE ACTIONS */}
+
         <div className="navbar-actions">
 
-          {/* Wishlist */}
+
+          {/* WISHLIST */}
+
           <Link
             to="/wishlist"
             className="navbar-icon-wrapper"
             aria-label="Wishlist"
           >
+
             <FaHeart className="navbar-icon" />
 
             {wishlistCount > 0 && (
@@ -121,15 +158,18 @@ function Navbar() {
                 {wishlistCount}
               </span>
             )}
+
           </Link>
 
 
-          {/* Cart */}
+          {/* CART */}
+
           <Link
             to="/cart"
             className="navbar-icon-wrapper"
             aria-label="Shopping cart"
           >
+
             <FaShoppingCart className="navbar-icon" />
 
             {cartCount > 0 && (
@@ -141,50 +181,31 @@ function Navbar() {
           </Link>
 
 
-          {/* Login */}
-          {user ? (
-  <>
-    {/* Profile */}
-    <Link
-      to="/profile"
-      className="login-button"
-    >
-      <FaUser />
+          {/* LOGIN */}
 
-      <span>Profile</span>
-    </Link>
+          <Link
+            to="/login"
+            className="login-button"
+          >
+            <FaUser />
 
-    {/* Logout */}
-    <button
-      type="button"
-      className="logout-button"
-      onClick={handleLogout}
-    >
-      <FaSignOutAlt />
+            <span>
+              Login
+            </span>
 
-      <span>Logout</span>
-    </button>
-  </>
-) : (
-  <Link
-    to="/login"
-    className="login-button"
-  >
-    <FaUser />
-
-    <span>Login</span>
-  </Link>
-)}
+          </Link>
 
         </div>
 
 
-        {/* Mobile Cart */}
+        {/* MOBILE CART */}
+
         <Link
           to="/cart"
           className="mobile-cart"
           aria-label="Shopping cart"
         >
+
           <FaShoppingCart />
 
           {cartCount > 0 && (
@@ -198,14 +219,14 @@ function Navbar() {
       </div>
 
 
-      {/* Mobile Menu */}
+      {/* MOBILE MENU */}
+
       <div
-        className={
-          `mobile-menu ${menuOpen
+        className={`mobile-menu ${
+          menuOpen
             ? "mobile-menu-open"
             : ""
-          }`
-        }
+        }`}
       >
 
         <Link
@@ -215,12 +236,14 @@ function Navbar() {
           Home
         </Link>
 
+
         <Link
           to="/shop"
           onClick={closeMenu}
         >
           Shop
         </Link>
+
 
         <Link
           to="/wishlist"
@@ -230,41 +253,14 @@ function Navbar() {
           Wishlist
         </Link>
 
+
         <Link
-          to="/cart"
+          to="/login"
           onClick={closeMenu}
         >
-          <FaShoppingCart />
-          Cart
+          <FaUser />
+          Login
         </Link>
-
-        {user ? (
-  <>
-    <Link
-      to="/profile"
-      onClick={closeMenu}
-    >
-      <FaUser />
-      Profile
-    </Link>
-
-    <button
-      type="button"
-      onClick={handleLogout}
-    >
-      <FaSignOutAlt />
-      Logout
-    </button>
-  </>
-) : (
-  <Link
-    to="/login"
-    onClick={closeMenu}
-  >
-    <FaUser />
-    Login
-  </Link>
-)}
 
       </div>
 
