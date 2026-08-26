@@ -1,98 +1,146 @@
 import { useState } from "react";
-import { FiSearch } from "react-icons/fi";
 
 import ProductCard from "../components/ProductCard";
+
 import products from "../data/products";
 
 import "./Shop.css";
 
+
+
+
 function Shop() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [sortOption, setSortOption] = useState("featured");
+  const [selectedCategory, setSelectedCategory] =
+    useState("All");
 
-  // Get categories automatically
+  const [sortOption, setSortOption] =
+    useState("default");
+
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [minRating, setMinRating] = useState("All");
+
+
+  // Get unique categories
   const categories = [
     "All",
-    ...new Set(products.map((product) => product.category)),
+    ...new Set(
+      products.map((product) => product.category)
+    ),
   ];
 
-  // Filter products
-  const filteredProducts = products.filter((product) => {
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
 
-    const matchesCategory =
-      selectedCategory === "All" ||
-      product.category === selectedCategory;
+  // =========================
+  // FILTER PRODUCTS
+  // =========================
 
-    return matchesSearch && matchesCategory;
-  });
+  let filteredProducts = products.filter(
+    (product) => {
 
-  // Sort products
-  const sortedProducts = [...filteredProducts].sort(
-    (a, b) => {
-      switch (sortOption) {
-        case "price-low":
-          return a.price - b.price;
+      const matchesSearch =
+        product.name
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase());
 
-        case "price-high":
-          return b.price - a.price;
+      const matchesCategory =
+        selectedCategory === "All" ||
+        product.category === selectedCategory;
 
-        case "rating":
-          return b.rating - a.rating;
 
-        case "name":
-          return a.name.localeCompare(b.name);
+      const matchesMinPrice =
+        minPrice === "" ||
+        product.price >= Number(minPrice);
 
-        default:
-          return 0;
-      }
+
+      const matchesMaxPrice =
+        maxPrice === "" ||
+        product.price <= Number(maxPrice);
+
+
+      const matchesRating =
+        minRating === "All" ||
+        product.rating >= Number(minRating);
+
+
+      return (
+        matchesSearch &&
+        matchesCategory &&
+        matchesMinPrice &&
+        matchesMaxPrice &&
+        matchesRating
+      );
     }
   );
+
+
+  // =========================
+  // SORT PRODUCTS
+  // =========================
+
+  if (sortOption === "low-high") {
+    filteredProducts = [
+      ...filteredProducts,
+    ].sort((a, b) => a.price - b.price);
+  }
+
+  if (sortOption === "high-low") {
+    filteredProducts = [
+      ...filteredProducts,
+    ].sort((a, b) => b.price - a.price);
+  }
+
+  if (sortOption === "rating") {
+    filteredProducts = [
+      ...filteredProducts,
+    ].sort((a, b) => b.rating - a.rating);
+  }
+
+
+  // =========================
+  // CLEAR FILTERS
+  // =========================
+
+  const clearFilters = () => {
+    setSearchTerm("");
+    setSelectedCategory("All");
+    setSortOption("default");
+
+    setMinPrice("");
+    setMaxPrice("");
+    setMinRating("All");
+  };
+
 
   return (
     <main className="shop-page">
 
-      {/* =========================
-          SHOP HEADER
-      ========================= */}
+      <div className="shop-container">
 
-      <section className="shop-header">
+        {/* HEADER */}
 
-        <div className="shop-container">
-
-          <span className="shop-label">
-            Explore Our Collection
-          </span>
+        <div className="shop-header">
 
           <h1>
-            Shop All Products
+            Shop Products
           </h1>
 
           <p>
-            Discover our collection of quality products
-            at amazing prices.
+            Discover products you'll love.
           </p>
 
         </div>
 
-      </section>
 
+        {/* =========================
+            FILTER SECTION
+        ========================= */}
 
-      {/* =========================
-          PRODUCTS SECTION
-      ========================= */}
-
-      <section className="shop-products-section">
-
-        <div className="shop-container">
+        <div className="shop-filters">
 
           {/* Search */}
-          <div className="shop-search">
 
-            <FiSearch />
+          <div className="shop-search">
 
             <input
               type="text"
@@ -106,143 +154,197 @@ function Shop() {
           </div>
 
 
-          {/* Category Filters */}
-          <div className="category-filters">
+          {/* Category */}
 
-            <span className="filter-label">
-              Categories:
-            </span>
+          <div className="shop-category-filter">
 
-            <div className="category-buttons">
+            <select
+              value={selectedCategory}
+              onChange={(event) =>
+                setSelectedCategory(event.target.value)
+              }
+            >
 
               {categories.map((category) => (
-                <button
+
+                <option
                   key={category}
-                  type="button"
-                  className={
-                    selectedCategory === category
-                      ? "category-button active"
-                      : "category-button"
-                  }
-                  onClick={() =>
-                    setSelectedCategory(category)
-                  }
+                  value={category}
                 >
                   {category}
-                </button>
+                </option>
+
               ))}
 
-            </div>
+            </select>
+
+          </div>
+
+          {/* Minimum Price */}
+
+          <div className="shop-price-filter">
+
+            <input
+              type="number"
+              placeholder="Min Price"
+              value={minPrice}
+              min="0"
+              onChange={(event) =>
+                setMinPrice(event.target.value)
+              }
+            />
 
           </div>
 
 
-          {/* Products Header */}
-          <div className="shop-products-header">
+          {/* Maximum Price */}
 
-            <div>
-              <h2>
-                {searchTerm ||
-                selectedCategory !== "All"
-                  ? "Filtered Products"
-                  : "All Products"}
-              </h2>
+          <div className="shop-price-filter">
 
-              <span>
-                {sortedProducts.length} Products
-              </span>
-            </div>
-
-
-            {/* Sort */}
-            <div className="sort-container">
-
-              <label htmlFor="sort">
-                Sort By:
-              </label>
-
-              <select
-                id="sort"
-                value={sortOption}
-                onChange={(event) =>
-                  setSortOption(event.target.value)
-                }
-              >
-                <option value="featured">
-                  Featured
-                </option>
-
-                <option value="price-low">
-                  Price: Low to High
-                </option>
-
-                <option value="price-high">
-                  Price: High to Low
-                </option>
-
-                <option value="rating">
-                  Rating: High to Low
-                </option>
-
-                <option value="name">
-                  Name: A to Z
-                </option>
-              </select>
-
-            </div>
+            <input
+              type="number"
+              placeholder="Max Price"
+              value={maxPrice}
+              min="0"
+              onChange={(event) =>
+                setMaxPrice(event.target.value)
+              }
+            />
 
           </div>
 
 
-          {/* Products */}
-          {sortedProducts.length > 0 ? (
+          {/* Rating */}
 
-            <div className="shop-products-grid">
+          <div className="shop-rating-filter">
 
-              {sortedProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                />
-              ))}
+            <select
+              value={minRating}
+              onChange={(event) =>
+                setMinRating(event.target.value)
+              }
+            >
 
-            </div>
+              <option value="All">
+                All Ratings
+              </option>
 
-          ) : (
+              <option value="4.5">
+                4.5★ & Above
+              </option>
 
-            <div className="no-products">
+              <option value="4">
+                4★ & Above
+              </option>
 
-              <div className="no-products-icon">
-                🔍
-              </div>
+              <option value="3">
+                3★ & Above
+              </option>
 
-              <h3>
-                No Products Found
-              </h3>
+            </select>
 
-              <p>
-                No products match your current
-                search and category filters.
-              </p>
+          </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchTerm("");
-                  setSelectedCategory("All");
-                  setSortOption("featured");
-                }}
-              >
-                Clear Filters
-              </button>
 
-            </div>
+          {/* Sort */}
 
-          )}
+          <div className="shop-sort">
+
+            <select
+              value={sortOption}
+              onChange={(event) =>
+                setSortOption(event.target.value)
+              }
+            >
+
+              <option value="default">
+                Sort By
+              </option>
+
+              <option value="low-high">
+                Price: Low to High
+              </option>
+
+              <option value="high-low">
+                Price: High to Low
+              </option>
+
+              <option value="rating">
+                Highest Rated
+              </option>
+
+            </select>
+
+          </div>
+
+
+          {/* Clear */}
+
+          <button
+            type="button"
+            className="clear-filters-button"
+            onClick={clearFilters}
+          >
+            Clear
+          </button>
 
         </div>
 
-      </section>
+
+        {/* PRODUCT COUNT */}
+
+        <div className="shop-results">
+
+          <p>
+            {filteredProducts.length} Products Found
+          </p>
+
+        </div>
+
+
+        {/* =========================
+            PRODUCTS
+        ========================= */}
+
+        {filteredProducts.length > 0 ? (
+
+          <div className="shop-products">
+
+            {filteredProducts.map((product) => (
+
+              <ProductCard
+                key={product.id}
+                product={product}
+              />
+
+            ))}
+
+          </div>
+
+        ) : (
+
+          <div className="no-products">
+
+            <h2>
+              No Products Found
+            </h2>
+
+            <p>
+              Try changing your search or filters.
+            </p>
+
+            <button
+              type="button"
+              onClick={clearFilters}
+            >
+              Clear Filters
+            </button>
+
+          </div>
+
+        )}
+
+      </div>
 
     </main>
   );

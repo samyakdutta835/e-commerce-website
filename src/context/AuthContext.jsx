@@ -1,76 +1,157 @@
 import {
   createContext,
   useContext,
-  useEffect,
   useState,
+  useEffect,
 } from "react";
 
 const AuthContext = createContext();
 
+
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+  // =========================
+  // CURRENT USER
+  // =========================
 
-  // Load user when application starts
+  const [user, setUser] = useState(() => {
+    const savedUser =
+      localStorage.getItem("user");
+
+    return savedUser
+      ? JSON.parse(savedUser)
+      : null;
+  });
+
+
+  // =========================
+  // SAVE CURRENT USER
+  // =========================
+
   useEffect(() => {
-    const savedUser = localStorage.getItem("user");
-
-    if (savedUser) {
-      setUser(JSON.parse(savedUser));
+    if (user) {
+      localStorage.setItem(
+        "user",
+        JSON.stringify(user)
+      );
+    } else {
+      localStorage.removeItem("user");
     }
-  }, []);
+  }, [user]);
 
-  // Register
-  const register = (name, email, password) => {
+
+  // =========================
+  // REGISTER
+  // =========================
+
+  const register = (
+    name,
+    email,
+    password
+  ) => {
+    const savedUsers =
+      localStorage.getItem("users");
+
+    const users = savedUsers
+      ? JSON.parse(savedUsers)
+      : [];
+
+
+    const existingUser = users.find(
+      (item) => item.email === email
+    );
+
+
+    if (existingUser) {
+      return {
+        success: false,
+        message:
+          "An account with this email already exists.",
+      };
+    }
+
+
     const newUser = {
+      id: Date.now(),
       name,
       email,
       password,
     };
 
+
+    const updatedUsers = [
+      ...users,
+      newUser,
+    ];
+
+
     localStorage.setItem(
-      "user",
-      JSON.stringify(newUser)
+      "users",
+      JSON.stringify(updatedUsers)
     );
+
 
     setUser(newUser);
 
-    return true;
-  };
-
-  // Login
-  const login = (email, password) => {
-    const savedUser = localStorage.getItem("user");
-
-    if (!savedUser) {
-      return {
-        success: false,
-        message: "No account found. Please register first.",
-      };
-    }
-
-    const existingUser = JSON.parse(savedUser);
-
-    if (
-      existingUser.email === email &&
-      existingUser.password === password
-    ) {
-      setUser(existingUser);
-
-      return {
-        success: true,
-      };
-    }
 
     return {
-      success: false,
-      message: "Invalid email or password.",
+      success: true,
+      message:
+        "Account created successfully!",
     };
   };
 
-  // Logout
+
+  // =========================
+  // LOGIN
+  // =========================
+
+  const login = (
+    email,
+    password
+  ) => {
+    const savedUsers =
+      localStorage.getItem("users");
+
+    const users = savedUsers
+      ? JSON.parse(savedUsers)
+      : [];
+
+
+    const foundUser = users.find(
+      (item) =>
+        item.email === email &&
+        item.password === password
+    );
+
+
+    if (!foundUser) {
+      return {
+        success: false,
+        message:
+          "Invalid email or password.",
+      };
+    }
+
+
+    setUser(foundUser);
+
+
+    return {
+      success: true,
+      message:
+        "Login successful!",
+    };
+  };
+
+
+  // =========================
+  // LOGOUT
+  // =========================
+
   const logout = () => {
     setUser(null);
   };
+
 
   return (
     <AuthContext.Provider
@@ -85,6 +166,7 @@ export function AuthProvider({ children }) {
     </AuthContext.Provider>
   );
 }
+
 
 export function useAuth() {
   return useContext(AuthContext);

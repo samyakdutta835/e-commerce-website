@@ -1,9 +1,41 @@
-import { createContext, useContext, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+} from "react";
 
 const CartContext = createContext();
 
 export function CartProvider({ children }) {
-  const [cartItems, setCartItems] = useState([]);
+  // =========================
+  // CART STATE
+  // =========================
+
+  const [cartItems, setCartItems] = useState(() => {
+    const savedCart = localStorage.getItem("cart");
+
+    return savedCart
+      ? JSON.parse(savedCart)
+      : [];
+  });
+
+
+  // =========================
+  // SAVE CART TO LOCAL STORAGE
+  // =========================
+
+  useEffect(() => {
+    localStorage.setItem(
+      "cart",
+      JSON.stringify(cartItems)
+    );
+  }, [cartItems]);
+
+
+  // =========================
+  // ADD TO CART
+  // =========================
 
   const addToCart = (product, quantity = 1) => {
     setCartItems((currentItems) => {
@@ -16,7 +48,8 @@ export function CartProvider({ children }) {
           item.id === product.id
             ? {
                 ...item,
-                quantity: item.quantity + quantity,
+                quantity:
+                  item.quantity + quantity,
               }
             : item
         );
@@ -32,6 +65,11 @@ export function CartProvider({ children }) {
     });
   };
 
+
+  // =========================
+  // REMOVE FROM CART
+  // =========================
+
   const removeFromCart = (productId) => {
     setCartItems((currentItems) =>
       currentItems.filter(
@@ -40,18 +78,29 @@ export function CartProvider({ children }) {
     );
   };
 
+
+  // =========================
+  // INCREASE QUANTITY
+  // =========================
+
   const increaseQuantity = (productId) => {
     setCartItems((currentItems) =>
       currentItems.map((item) =>
         item.id === productId
           ? {
               ...item,
-              quantity: item.quantity + 1,
+              quantity:
+                item.quantity + 1,
             }
           : item
       )
     );
   };
+
+
+  // =========================
+  // DECREASE QUANTITY
+  // =========================
 
   const decreaseQuantity = (productId) => {
     setCartItems((currentItems) =>
@@ -60,28 +109,48 @@ export function CartProvider({ children }) {
           item.id === productId
             ? {
                 ...item,
-                quantity: item.quantity - 1,
+                quantity:
+                  item.quantity - 1,
               }
             : item
         )
-        .filter((item) => item.quantity > 0)
+        .filter(
+          (item) => item.quantity > 0
+        )
     );
   };
 
+
+  // =========================
+  // CLEAR CART
+  // =========================
+
+  const clearCart = () => {
+    setCartItems([]);
+  };
+
+
+  // =========================
+  // CART COUNT
+  // =========================
+
   const cartCount = cartItems.reduce(
-    (total, item) => total + item.quantity,
+    (total, item) =>
+      total + item.quantity,
     0
   );
+
+
+  // =========================
+  // CART TOTAL
+  // =========================
 
   const cartTotal = cartItems.reduce(
     (total, item) =>
-      total + item.price * item.quantity,
+      total +
+      item.price * item.quantity,
     0
   );
-
-    const clearCart = () => {
-    setCartItems([]);
-  };
 
 
   return (
@@ -94,13 +163,14 @@ export function CartProvider({ children }) {
         removeFromCart,
         increaseQuantity,
         decreaseQuantity,
-        cartCount,
+        clearCart,
       }}
     >
       {children}
     </CartContext.Provider>
   );
 }
+
 
 export function useCart() {
   return useContext(CartContext);

@@ -1,10 +1,21 @@
-import { createContext, useContext, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+} from "react";
 
 const OrderContext = createContext();
 
+
 export function OrderProvider({ children }) {
+  // =========================
+  // ORDERS STATE
+  // =========================
+
   const [orders, setOrders] = useState(() => {
-    const savedOrders = localStorage.getItem("orders");
+    const savedOrders =
+      localStorage.getItem("orders");
 
     return savedOrders
       ? JSON.parse(savedOrders)
@@ -12,34 +23,61 @@ export function OrderProvider({ children }) {
   });
 
 
-const addOrder = (order) => {
-  const newOrder = {
-    id: Date.now(),
+  // =========================
+  // SAVE ORDERS
+  // =========================
 
-    ...order,
+  useEffect(() => {
+    localStorage.setItem(
+      "orders",
+      JSON.stringify(orders)
+    );
+  }, [orders]);
 
-    orderDate: new Date().toLocaleDateString("en-IN"),
 
-    status: "Processing",
+  // =========================
+  // ADD ORDER
+  // =========================
+
+  const addOrder = (order) => {
+    const newOrder = {
+      id: Date.now(),
+
+      ...order,
+
+      orderDate:
+        new Date().toLocaleDateString(
+          "en-IN"
+        ),
+
+      status: "Processing",
+    };
+
+
+    setOrders((currentOrders) => [
+      newOrder,
+      ...currentOrders,
+    ]);
+
+
+    // Used by OrderSuccess page
+    localStorage.setItem(
+      "latestOrder",
+      JSON.stringify(newOrder)
+    );
   };
 
-  const updatedOrders = [
-    newOrder,
-    ...orders,
-  ];
 
-  setOrders(updatedOrders);
+  // =========================
+  // GET USER ORDERS
+  // =========================
 
-  localStorage.setItem(
-    "orders",
-    JSON.stringify(updatedOrders)
-  );
-
-  localStorage.setItem(
-    "latestOrder",
-    JSON.stringify(newOrder)
-  );
-};
+  const getUserOrders = (userEmail) => {
+    return orders.filter(
+      (order) =>
+        order.userId === userEmail
+    );
+  };
 
 
   return (
@@ -47,6 +85,7 @@ const addOrder = (order) => {
       value={{
         orders,
         addOrder,
+        getUserOrders,
       }}
     >
       {children}
