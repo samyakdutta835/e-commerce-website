@@ -17,6 +17,8 @@ import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
+import OrderSuccess from "./pages/OrderSuccess";
+
 import "./App.css";
 
 
@@ -60,6 +62,11 @@ function App() {
             path="/checkout"
             element={<Checkout />}
           />
+
+          <Route
+  path="/order-success"
+  element={<OrderSuccess />}
+/>
 
           <Route
             path="/profile"

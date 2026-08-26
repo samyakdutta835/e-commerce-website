@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { useOrders } from "../context/OrderContext";
 import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
 
 import {
   FaArrowLeft,
@@ -13,22 +14,26 @@ import {
   FaShoppingCart,
 } from "react-icons/fa";
 
-import { useCart } from "../context/CartContext";
-
 import "./Checkout.css";
 
 
 function Checkout() {
   const navigate = useNavigate();
 
-  const { cartItems, cartTotal, clearCart, } = useCart();
+  const {
+    cartItems,
+    cartTotal,
+    clearCart,
+  } = useCart();
 
   const { addOrder } = useOrders();
 
-const { user } = useAuth();
+  const { user } = useAuth();
+
 
   const [paymentMethod, setPaymentMethod] =
     useState("cod");
+
 
   const [shippingInfo, setShippingInfo] =
     useState({
@@ -71,64 +76,61 @@ const { user } = useAuth();
   // PLACE ORDER
   // =========================
 
-const handlePlaceOrder = (event) => {
-  event.preventDefault();
+  const handlePlaceOrder = (event) => {
+    event.preventDefault();
 
-  if (cartItems.length === 0) {
-    alert("Your cart is empty.");
+    if (cartItems.length === 0) {
+      alert("Your cart is empty.");
 
-    navigate("/shop");
+      navigate("/shop");
 
-    return;
-  }
-
-  if (!user) {
-    alert("Please login before placing an order.");
-
-    navigate("/login");
-
-    return;
-  }
+      return;
+    }
 
 
-  const newOrder = {
-    userId: user.email,
+    if (!user) {
+      alert("Please login before placing an order.");
 
-    customer: {
-      name: shippingInfo.fullName,
-      email: shippingInfo.email,
-      phone: shippingInfo.phone,
-    },
+      navigate("/login");
 
-    address: {
-      address: shippingInfo.address,
-      city: shippingInfo.city,
-      state: shippingInfo.state,
-      pincode: shippingInfo.pincode,
-    },
+      return;
+    }
 
-    items: cartItems,
 
-    paymentMethod,
+    const newOrder = {
+      userId: user.email,
 
-    subtotal,
+      customer: {
+        name: shippingInfo.fullName,
+        email: shippingInfo.email,
+        phone: shippingInfo.phone,
+      },
 
-    shipping,
+      address: {
+        address: shippingInfo.address,
+        city: shippingInfo.city,
+        state: shippingInfo.state,
+        pincode: shippingInfo.pincode,
+      },
 
-    total,
+      items: cartItems,
+
+      paymentMethod,
+
+      subtotal,
+
+      shipping,
+
+      total,
+    };
+
+
+    addOrder(newOrder);
+
+    clearCart();
+
+    navigate("/order-success");
   };
-
-
-  addOrder(newOrder);
-
-  clearCart();
-
-  alert(
-    "Order placed successfully! Thank you for shopping with ShopEase."
-  );
-
-  navigate("/profile");
-};
 
 
   // =========================
@@ -158,7 +160,6 @@ const handlePlaceOrder = (event) => {
             Continue Shopping
           </Link>
 
-
         </div>
 
       </main>
@@ -171,8 +172,6 @@ const handlePlaceOrder = (event) => {
 
       <div className="checkout-container">
 
-        {/* Back Button */}
-
         <Link
           to="/cart"
           className="checkout-back-button"
@@ -181,8 +180,6 @@ const handlePlaceOrder = (event) => {
           Back to Cart
         </Link>
 
-
-        {/* Header */}
 
         <div className="checkout-header">
 
@@ -206,8 +203,7 @@ const handlePlaceOrder = (event) => {
 
           <div className="checkout-form-section">
 
-
-            {/* SHIPPING */}
+            {/* SHIPPING INFORMATION */}
 
             <section className="checkout-card">
 
@@ -223,7 +219,6 @@ const handlePlaceOrder = (event) => {
 
 
               <div className="checkout-input-grid">
-
 
                 <div className="checkout-input-group">
 
@@ -355,7 +350,7 @@ const handlePlaceOrder = (event) => {
             </section>
 
 
-            {/* PAYMENT */}
+            {/* PAYMENT METHOD */}
 
             <section className="checkout-card">
 
@@ -371,7 +366,6 @@ const handlePlaceOrder = (event) => {
 
 
               <div className="payment-options">
-
 
                 <label
                   className={
@@ -460,7 +454,7 @@ const handlePlaceOrder = (event) => {
           </div>
 
 
-          {/* RIGHT SIDE */}
+          {/* ORDER SUMMARY */}
 
           <aside className="checkout-summary">
 

@@ -12,29 +12,34 @@ export function OrderProvider({ children }) {
   });
 
 
-  const addOrder = (order) => {
-    const newOrder = {
-      id: Date.now(),
+const addOrder = (order) => {
+  const newOrder = {
+    id: Date.now(),
 
-      ...order,
+    ...order,
 
-      orderDate: new Date().toLocaleDateString("en-IN"),
+    orderDate: new Date().toLocaleDateString("en-IN"),
 
-      status: "Processing",
-    };
-
-    const updatedOrders = [
-      newOrder,
-      ...orders,
-    ];
-
-    setOrders(updatedOrders);
-
-    localStorage.setItem(
-      "orders",
-      JSON.stringify(updatedOrders)
-    );
+    status: "Processing",
   };
+
+  const updatedOrders = [
+    newOrder,
+    ...orders,
+  ];
+
+  setOrders(updatedOrders);
+
+  localStorage.setItem(
+    "orders",
+    JSON.stringify(updatedOrders)
+  );
+
+  localStorage.setItem(
+    "latestOrder",
+    JSON.stringify(newOrder)
+  );
+};
 
 
   return (
