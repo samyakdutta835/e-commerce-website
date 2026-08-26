@@ -1,49 +1,114 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+
+import {
+  Link,
+  useNavigate,
+} from "react-router-dom";
+
 import {
   FaUser,
   FaEnvelope,
   FaLock,
+  FaUserPlus,
 } from "react-icons/fa";
+
+import toast from "react-hot-toast";
 
 import { useAuth } from "../context/AuthContext";
 
 import "./Register.css";
+
 
 function Register() {
   const navigate = useNavigate();
 
   const { register } = useAuth();
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+
+  // =========================
+  // FORM STATES
+  // =========================
+
+  const [name, setName] =
+    useState("");
+
+  const [email, setEmail] =
+    useState("");
+
+  const [password, setPassword] =
+    useState("");
+
+  const [confirmPassword, setConfirmPassword] =
+    useState("");
+
+
+  // =========================
+  // SUBMIT
+  // =========================
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (!name || !email || !password) {
-      alert("Please fill in all fields.");
+
+    if (
+      !name ||
+      !email ||
+      !password ||
+      !confirmPassword
+    ) {
+      toast.error(
+        "Please fill in all fields."
+      );
+
       return;
     }
 
-    register(name, email, password);
 
-    alert("Account created successfully!");
+    if (password !== confirmPassword) {
+      toast.error(
+        "Passwords do not match."
+      );
 
-    navigate("/profile");
+      return;
+    }
+
+
+    const result = register(
+      name,
+      email,
+      password
+    );
+
+
+    if (result.success) {
+      toast.success(
+        "Account created successfully!"
+      );
+
+      navigate("/");
+    } else {
+      toast.error(
+        result.message
+      );
+    }
   };
 
-  return (
-    <main className="auth-page">
 
-      <section className="auth-container">
+  return (
+    <main className="register-page">
+
+      <div className="auth-container">
 
         <div className="auth-card">
 
+
+          {/* HEADER */}
+
           <div className="auth-header">
 
-            <h1>Create Account</h1>
+            <h1>
+              Create Account
+            </h1>
 
             <p>
               Join ShopEase and start shopping.
@@ -52,29 +117,35 @@ function Register() {
           </div>
 
 
+          {/* FORM */}
+
           <form
             className="auth-form"
             onSubmit={handleSubmit}
           >
 
-            {/* Name */}
 
-            <div className="form-group">
+            {/* NAME */}
 
-              <label>
+            <div className="auth-input-group">
+
+              <label htmlFor="name">
                 Full Name
               </label>
 
-              <div className="input-wrapper">
+              <div className="auth-input-wrapper">
 
                 <FaUser />
 
                 <input
+                  id="name"
                   type="text"
                   placeholder="Enter your full name"
                   value={name}
                   onChange={(event) =>
-                    setName(event.target.value)
+                    setName(
+                      event.target.value
+                    )
                   }
                 />
 
@@ -83,24 +154,27 @@ function Register() {
             </div>
 
 
-            {/* Email */}
+            {/* EMAIL */}
 
-            <div className="form-group">
+            <div className="auth-input-group">
 
-              <label>
+              <label htmlFor="email">
                 Email Address
               </label>
 
-              <div className="input-wrapper">
+              <div className="auth-input-wrapper">
 
                 <FaEnvelope />
 
                 <input
+                  id="email"
                   type="email"
                   placeholder="Enter your email"
                   value={email}
                   onChange={(event) =>
-                    setEmail(event.target.value)
+                    setEmail(
+                      event.target.value
+                    )
                   }
                 />
 
@@ -109,24 +183,27 @@ function Register() {
             </div>
 
 
-            {/* Password */}
+            {/* PASSWORD */}
 
-            <div className="form-group">
+            <div className="auth-input-group">
 
-              <label>
+              <label htmlFor="password">
                 Password
               </label>
 
-              <div className="input-wrapper">
+              <div className="auth-input-wrapper">
 
                 <FaLock />
 
                 <input
+                  id="password"
                   type="password"
                   placeholder="Create a password"
                   value={password}
                   onChange={(event) =>
-                    setPassword(event.target.value)
+                    setPassword(
+                      event.target.value
+                    )
                   }
                 />
 
@@ -134,30 +211,69 @@ function Register() {
 
             </div>
 
+
+            {/* CONFIRM PASSWORD */}
+
+            <div className="auth-input-group">
+
+              <label htmlFor="confirmPassword">
+                Confirm Password
+              </label>
+
+              <div className="auth-input-wrapper">
+
+                <FaLock />
+
+                <input
+                  id="confirmPassword"
+                  type="password"
+                  placeholder="Confirm your password"
+                  value={confirmPassword}
+                  onChange={(event) =>
+                    setConfirmPassword(
+                      event.target.value
+                    )
+                  }
+                />
+
+              </div>
+
+            </div>
+
+
+            {/* REGISTER BUTTON */}
 
             <button
               type="submit"
               className="auth-submit-button"
             >
+
+              <FaUserPlus />
+
               Create Account
+
             </button>
 
           </form>
 
 
-          <p className="auth-switch">
+          {/* LOGIN */}
 
-            Already have an account?
+          <div className="auth-footer">
+
+            <p>
+              Already have an account?
+            </p>
 
             <Link to="/login">
-              Login
+              Login Instead
             </Link>
 
-          </p>
+          </div>
 
         </div>
 
-      </section>
+      </div>
 
     </main>
   );

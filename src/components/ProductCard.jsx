@@ -1,14 +1,84 @@
 import { Link } from "react-router-dom";
-import { FaHeart, FaShoppingCart, FaStar } from "react-icons/fa";
+
+import {
+  FaHeart,
+  FaShoppingCart,
+  FaStar,
+} from "react-icons/fa";
+
+import toast from "react-hot-toast";
+
+import { useCart } from "../context/CartContext";
+import { useWishlist } from "../context/WishlistContext";
 
 import "./ProductCard.css";
 
+
 function ProductCard({ product }) {
+  const { addToCart } = useCart();
+
+  const {
+    addToWishlist,
+    removeFromWishlist,
+    isInWishlist,
+  } = useWishlist();
+
+
+  // =========================
+  // ADD TO CART
+  // =========================
+
+  const handleAddToCart = () => {
+    addToCart(product);
+
+    toast.success(
+      `${product.name} added to cart!`
+    );
+  };
+
+
+  // =========================
+  // WISHLIST
+  // =========================
+
+  const handleWishlist = () => {
+    if (isInWishlist(product.id)) {
+      removeFromWishlist(product.id);
+
+      toast.success(
+        `${product.name} removed from wishlist`
+      );
+    } else {
+      addToWishlist(product);
+
+      toast.success(
+        `${product.name} added to wishlist!`
+      );
+    }
+  };
+
+
+  // =========================
+  // DISCOUNT
+  // =========================
+
+  const discount = Math.round(
+    (
+      (product.oldPrice - product.price) /
+      product.oldPrice
+    ) * 100
+  );
+
+
   return (
     <div className="product-card">
 
-      {/* Product Image */}
-      <div className="product-image-container">
+      {/* PRODUCT IMAGE */}
+
+      <Link
+        to={`/product/${product.id}`}
+        className="product-image-container"
+      >
 
         {product.badge && (
           <span className="product-badge">
@@ -16,30 +86,39 @@ function ProductCard({ product }) {
           </span>
         )}
 
-        <button
-          className="product-wishlist"
-          type="button"
-          aria-label="Add to wishlist"
-        >
-          <FaHeart />
-        </button>
+        <img
+          src={product.image}
+          alt={product.name}
+          className="product-image"
+        />
 
-        <Link to={`/product/${product.id}`}>
-          <img
-            src={product.image}
-            alt={product.name}
-            className="product-image"
-          />
-        </Link>
+      </Link>
 
-      </div>
 
-      {/* Product Information */}
-      <div className="product-info">
+      {/* WISHLIST BUTTON */}
+
+      <button
+        type="button"
+        className={
+          isInWishlist(product.id)
+            ? "wishlist-button active"
+            : "wishlist-button"
+        }
+        onClick={handleWishlist}
+        aria-label="Wishlist"
+      >
+        <FaHeart />
+      </button>
+
+
+      {/* PRODUCT CONTENT */}
+
+      <div className="product-content">
 
         <span className="product-category">
           {product.category}
         </span>
+
 
         <Link
           to={`/product/${product.id}`}
@@ -48,40 +127,62 @@ function ProductCard({ product }) {
           {product.name}
         </Link>
 
-        {/* Rating */}
+
+        {/* RATING */}
+
         <div className="product-rating">
 
-          <div className="stars">
-            <FaStar />
-            <span>{product.rating}</span>
-          </div>
+          <FaStar />
 
-          <span className="review-count">
+          <span>
+            {product.rating}
+          </span>
+
+          <span className="product-reviews">
             ({product.reviews})
           </span>
 
         </div>
 
-        {/* Price */}
+
+        {/* PRICE */}
+
         <div className="product-price">
 
           <span className="current-price">
             ₹{product.price.toLocaleString("en-IN")}
           </span>
 
-          <span className="old-price">
-            ₹{product.oldPrice.toLocaleString("en-IN")}
-          </span>
+          {product.oldPrice && (
+            <span className="old-price">
+              ₹{product.oldPrice.toLocaleString("en-IN")}
+            </span>
+          )}
 
         </div>
 
-        {/* Add To Cart */}
+
+        {/* DISCOUNT */}
+
+        {product.oldPrice && (
+          <span className="product-discount">
+            {discount}% OFF
+          </span>
+        )}
+
+
+        {/* ADD TO CART */}
+
         <button
-          className="add-to-cart-button"
           type="button"
+          className="add-cart-button"
+          onClick={handleAddToCart}
         >
+
           <FaShoppingCart />
+
           Add to Cart
+
         </button>
 
       </div>

@@ -1,18 +1,23 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
 
-import { useOrders } from "../context/OrderContext";
-import { useAuth } from "../context/AuthContext";
-import { useCart } from "../context/CartContext";
+import {
+  useNavigate,
+  Link,
+} from "react-router-dom";
 
 import {
   FaArrowLeft,
-  FaTruck,
   FaCreditCard,
   FaMoneyBillWave,
-  FaCheckCircle,
-  FaShoppingCart,
+  FaTruck,
+  FaLock,
 } from "react-icons/fa";
+
+import toast from "react-hot-toast";
+
+import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
+import { useOrders } from "../context/OrderContext";
 
 import "./Checkout.css";
 
@@ -26,19 +31,19 @@ function Checkout() {
     clearCart,
   } = useCart();
 
-  const { addOrder } = useOrders();
-
   const { user } = useAuth();
 
+  const { addOrder } = useOrders();
 
-  const [paymentMethod, setPaymentMethod] =
-    useState("cod");
 
+  // =========================
+  // SHIPPING FORM
+  // =========================
 
   const [shippingInfo, setShippingInfo] =
     useState({
-      fullName: "",
-      email: "",
+      fullName: user?.name || "",
+      email: user?.email || "",
       phone: "",
       address: "",
       city: "",
@@ -48,28 +53,41 @@ function Checkout() {
 
 
   // =========================
-  // HANDLE INPUT CHANGE
+  // PAYMENT
+  // =========================
+
+  const [paymentMethod, setPaymentMethod] =
+    useState("cod");
+
+
+  // =========================
+  // SHIPPING COST
+  // =========================
+
+  const shipping =
+    cartTotal >= 999 ? 0 : 99;
+
+  const total =
+    cartTotal + shipping;
+
+
+  // =========================
+  // HANDLE INPUT
   // =========================
 
   const handleChange = (event) => {
-    const { name, value } = event.target;
+    const {
+      name,
+      value,
+    } = event.target;
 
-    setShippingInfo((previousInfo) => ({
-      ...previousInfo,
-      [name]: value,
-    }));
+    setShippingInfo(
+      (currentInfo) => ({
+        ...currentInfo,
+        [name]: value,
+      })
+    );
   };
-
-
-  // =========================
-  // CALCULATIONS
-  // =========================
-
-  const subtotal = cartTotal;
-
-  const shipping = subtotal > 0 ? 99 : 0;
-
-  const total = subtotal + shipping;
 
 
   // =========================
@@ -79,8 +97,11 @@ function Checkout() {
   const handlePlaceOrder = (event) => {
     event.preventDefault();
 
+
     if (cartItems.length === 0) {
-      alert("Your cart is empty.");
+      toast.error(
+        "Your cart is empty."
+      );
 
       navigate("/shop");
 
@@ -89,9 +110,28 @@ function Checkout() {
 
 
     if (!user) {
-      alert("Please login before placing an order.");
+      toast.error(
+        "Please login before placing an order."
+      );
 
       navigate("/login");
+
+      return;
+    }
+
+
+    if (
+      !shippingInfo.fullName ||
+      !shippingInfo.email ||
+      !shippingInfo.phone ||
+      !shippingInfo.address ||
+      !shippingInfo.city ||
+      !shippingInfo.state ||
+      !shippingInfo.pincode
+    ) {
+      toast.error(
+        "Please complete all shipping details."
+      );
 
       return;
     }
@@ -117,7 +157,7 @@ function Checkout() {
 
       paymentMethod,
 
-      subtotal,
+      subtotal: cartTotal,
 
       shipping,
 
@@ -129,6 +169,10 @@ function Checkout() {
 
     clearCart();
 
+    toast.success(
+      "Order placed successfully!"
+    );
+
     navigate("/order-success");
   };
 
@@ -139,25 +183,24 @@ function Checkout() {
 
   if (cartItems.length === 0) {
     return (
-      <main className="checkout-empty">
+      <main className="checkout-page">
 
-        <div>
-
-          <FaShoppingCart />
+        <div className="checkout-empty">
 
           <h1>
             Your Cart is Empty
           </h1>
 
           <p>
-            Add some products before proceeding to checkout.
+            Add products before checking out.
           </p>
 
           <Link
             to="/shop"
-            className="checkout-shop-button"
+            className="checkout-back-shop"
           >
-            Continue Shopping
+            <FaArrowLeft />
+            Back to Shop
           </Link>
 
         </div>
@@ -172,53 +215,48 @@ function Checkout() {
 
       <div className="checkout-container">
 
+
+        {/* BACK */}
+
         <Link
           to="/cart"
-          className="checkout-back-button"
+          className="checkout-back"
         >
           <FaArrowLeft />
           Back to Cart
         </Link>
 
 
-        <div className="checkout-header">
-
-          <h1>
-            Checkout
-          </h1>
-
-          <p>
-            Complete your order securely.
-          </p>
-
-        </div>
+        <h1>
+          Checkout
+        </h1>
 
 
-        <form
-          className="checkout-layout"
-          onSubmit={handlePlaceOrder}
-        >
+        <div className="checkout-content">
 
-          {/* LEFT SIDE */}
 
-          <div className="checkout-form-section">
+          {/* =========================
+              CHECKOUT FORM
+          ========================= */}
 
-            {/* SHIPPING INFORMATION */}
+          <form
+            className="checkout-form"
+            onSubmit={handlePlaceOrder}
+          >
 
-            <section className="checkout-card">
 
-              <div className="checkout-card-title">
+            {/* SHIPPING */}
 
+            <section className="checkout-section">
+
+              <h2>
                 <FaTruck />
-
-                <h2>
-                  Shipping Information
-                </h2>
-
-              </div>
+                Shipping Information
+              </h2>
 
 
-              <div className="checkout-input-grid">
+              <div className="checkout-form-grid">
+
 
                 <div className="checkout-input-group">
 
@@ -229,10 +267,11 @@ function Checkout() {
                   <input
                     type="text"
                     name="fullName"
-                    placeholder="Enter your full name"
-                    value={shippingInfo.fullName}
+                    value={
+                      shippingInfo.fullName
+                    }
                     onChange={handleChange}
-                    required
+                    placeholder="Enter your name"
                   />
 
                 </div>
@@ -247,10 +286,11 @@ function Checkout() {
                   <input
                     type="email"
                     name="email"
-                    placeholder="Enter your email"
-                    value={shippingInfo.email}
+                    value={
+                      shippingInfo.email
+                    }
                     onChange={handleChange}
-                    required
+                    placeholder="Enter your email"
                   />
 
                 </div>
@@ -265,10 +305,11 @@ function Checkout() {
                   <input
                     type="tel"
                     name="phone"
-                    placeholder="Enter your phone number"
-                    value={shippingInfo.phone}
+                    value={
+                      shippingInfo.phone
+                    }
                     onChange={handleChange}
-                    required
+                    placeholder="Enter phone number"
                   />
 
                 </div>
@@ -280,13 +321,14 @@ function Checkout() {
                     Address
                   </label>
 
-                  <input
-                    type="text"
+                  <textarea
                     name="address"
-                    placeholder="House number, street, area"
-                    value={shippingInfo.address}
+                    value={
+                      shippingInfo.address
+                    }
                     onChange={handleChange}
-                    required
+                    placeholder="Enter your address"
+                    rows="3"
                   />
 
                 </div>
@@ -301,10 +343,11 @@ function Checkout() {
                   <input
                     type="text"
                     name="city"
-                    placeholder="Enter your city"
-                    value={shippingInfo.city}
+                    value={
+                      shippingInfo.city
+                    }
                     onChange={handleChange}
-                    required
+                    placeholder="Enter city"
                   />
 
                 </div>
@@ -319,10 +362,11 @@ function Checkout() {
                   <input
                     type="text"
                     name="state"
-                    placeholder="Enter your state"
-                    value={shippingInfo.state}
+                    value={
+                      shippingInfo.state
+                    }
                     onChange={handleChange}
-                    required
+                    placeholder="Enter state"
                   />
 
                 </div>
@@ -331,16 +375,17 @@ function Checkout() {
                 <div className="checkout-input-group">
 
                   <label>
-                    PIN Code
+                    Pincode
                   </label>
 
                   <input
                     type="text"
                     name="pincode"
-                    placeholder="Enter your PIN code"
-                    value={shippingInfo.pincode}
+                    value={
+                      shippingInfo.pincode
+                    }
                     onChange={handleChange}
-                    required
+                    placeholder="Enter pincode"
                   />
 
                 </div>
@@ -350,22 +395,18 @@ function Checkout() {
             </section>
 
 
-            {/* PAYMENT METHOD */}
+            {/* PAYMENT */}
 
-            <section className="checkout-card">
+            <section className="checkout-section">
 
-              <div className="checkout-card-title">
-
+              <h2>
                 <FaCreditCard />
-
-                <h2>
-                  Payment Method
-                </h2>
-
-              </div>
+                Payment Method
+              </h2>
 
 
-              <div className="payment-options">
+              <div className="payment-methods">
+
 
                 <label
                   className={
@@ -379,9 +420,11 @@ function Checkout() {
                     type="radio"
                     name="payment"
                     value="cod"
-                    checked={paymentMethod === "cod"}
-                    onChange={(event) =>
-                      setPaymentMethod(event.target.value)
+                    checked={
+                      paymentMethod === "cod"
+                    }
+                    onChange={() =>
+                      setPaymentMethod("cod")
                     }
                   />
 
@@ -406,9 +449,11 @@ function Checkout() {
                     type="radio"
                     name="payment"
                     value="card"
-                    checked={paymentMethod === "card"}
-                    onChange={(event) =>
-                      setPaymentMethod(event.target.value)
+                    checked={
+                      paymentMethod === "card"
+                    }
+                    onChange={() =>
+                      setPaymentMethod("card")
                     }
                   />
 
@@ -420,41 +465,31 @@ function Checkout() {
 
                 </label>
 
-
-                <label
-                  className={
-                    paymentMethod === "upi"
-                      ? "payment-option active"
-                      : "payment-option"
-                  }
-                >
-
-                  <input
-                    type="radio"
-                    name="payment"
-                    value="upi"
-                    checked={paymentMethod === "upi"}
-                    onChange={(event) =>
-                      setPaymentMethod(event.target.value)
-                    }
-                  />
-
-                  <FaCheckCircle />
-
-                  <span>
-                    UPI Payment
-                  </span>
-
-                </label>
-
               </div>
 
             </section>
 
-          </div>
+
+            {/* MOBILE ORDER BUTTON */}
+
+            <button
+              type="submit"
+              className="mobile-place-order-button"
+            >
+
+              <FaLock />
+
+              Place Order • ₹
+              {total.toLocaleString("en-IN")}
+
+            </button>
+
+          </form>
 
 
-          {/* ORDER SUMMARY */}
+          {/* =========================
+              ORDER SUMMARY
+          ========================= */}
 
           <aside className="checkout-summary">
 
@@ -463,12 +498,12 @@ function Checkout() {
             </h2>
 
 
-            <div className="checkout-items">
+            <div className="checkout-products">
 
               {cartItems.map((item) => (
 
                 <div
-                  className="checkout-item"
+                  className="checkout-product"
                   key={item.id}
                 >
 
@@ -477,7 +512,8 @@ function Checkout() {
                     alt={item.name}
                   />
 
-                  <div className="checkout-item-info">
+
+                  <div className="checkout-product-info">
 
                     <h3>
                       {item.name}
@@ -489,10 +525,15 @@ function Checkout() {
 
                   </div>
 
+
                   <strong>
+
                     ₹
-                    {(item.price * item.quantity)
-                      .toLocaleString("en-IN")}
+                    {(
+                      item.price *
+                      item.quantity
+                    ).toLocaleString("en-IN")}
+
                   </strong>
 
                 </div>
@@ -502,28 +543,40 @@ function Checkout() {
             </div>
 
 
-            <div className="checkout-price-row">
+            <div className="checkout-summary-divider"></div>
+
+
+            <div className="checkout-summary-row">
 
               <span>
                 Subtotal
               </span>
 
-              <strong>
-                ₹{subtotal.toLocaleString("en-IN")}
-              </strong>
+              <span>
+
+                ₹
+                {cartTotal.toLocaleString(
+                  "en-IN"
+                )}
+
+              </span>
 
             </div>
 
 
-            <div className="checkout-price-row">
+            <div className="checkout-summary-row">
 
               <span>
-                Delivery
+                Shipping
               </span>
 
-              <strong>
-                ₹{shipping}
-              </strong>
+              <span>
+
+                {shipping === 0
+                  ? "Free"
+                  : `₹${shipping}`}
+
+              </span>
 
             </div>
 
@@ -535,26 +588,47 @@ function Checkout() {
               </span>
 
               <strong>
-                ₹{total.toLocaleString("en-IN")}
+
+                ₹
+                {total.toLocaleString(
+                  "en-IN"
+                )}
+
               </strong>
 
             </div>
 
 
+            {/* DESKTOP PLACE ORDER */}
+
             <button
-              type="submit"
+              type="button"
               className="place-order-button"
+              onClick={() => {
+                document
+                  .querySelector(".checkout-form")
+                  .requestSubmit();
+              }}
             >
 
-              <FaCheckCircle />
+              <FaLock />
 
-              Place Order
+              Place Secure Order
 
             </button>
 
+
+            <p className="secure-checkout">
+
+              <FaLock />
+
+              Your information is secure and protected.
+
+            </p>
+
           </aside>
 
-        </form>
+        </div>
 
       </div>
 

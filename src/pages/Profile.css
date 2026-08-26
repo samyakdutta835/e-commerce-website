@@ -1,139 +1,164 @@
-/* =========================
-   PROFILE PAGE
-========================= */
-
 .profile-page {
-  min-height: 80vh;
-
-  padding: 50px 20px;
-
-  background-color: #f8f9fc;
+  min-height: 100vh;
+  background: #f8f9fc;
+  padding: 40px 20px;
 }
 
 .profile-container {
-  width: 100%;
-  max-width: 1000px;
-
-  margin: 0 auto;
+  max-width: 1100px;
+  margin: auto;
 }
-
 
 /* =========================
    BACK BUTTON
 ========================= */
 
 .profile-back-button {
-  width: fit-content;
-
-  display: flex;
-
+  display: inline-flex;
   align-items: center;
-
   gap: 8px;
 
-  margin-bottom: 25px;
-
-  color: #666666;
-
-  font-size: 13px;
-
-  font-weight: 500;
-
   text-decoration: none;
+  color: #555;
 
-  transition: color 0.3s ease;
+  margin-bottom: 25px;
 }
 
 .profile-back-button:hover {
   color: #6c63ff;
 }
 
+/* =========================
+   LOGIN REQUIRED
+========================= */
+
+.profile-not-logged-in {
+  min-height: 500px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  background: white;
+
+  border-radius: 20px;
+}
+
+.profile-login-icon {
+  font-size: 65px;
+  color: #6c63ff;
+
+  margin-bottom: 20px;
+}
+
+.profile-not-logged-in h1 {
+  margin-bottom: 10px;
+}
+
+.profile-not-logged-in p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.profile-login-button {
+  background: #6c63ff;
+  color: white;
+
+  padding: 13px 25px;
+
+  border-radius: 10px;
+
+  text-decoration: none;
+}
 
 /* =========================
    PROFILE HEADER
 ========================= */
 
 .profile-header {
-  display: flex;
+  background: white;
 
+  border-radius: 18px;
+
+  padding: 30px;
+
+  display: flex;
   align-items: center;
 
   gap: 20px;
 
   margin-bottom: 30px;
-
-  padding: 30px;
-
-  background-color: #ffffff;
-
-  border-radius: 15px;
-
-  box-shadow:
-    0 5px 20px rgba(0, 0, 0, 0.05);
 }
 
 .profile-avatar {
-  width: 80px;
-  height: 80px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  flex-shrink: 0;
-
-  background-color: #6c63ff;
-
-  color: #ffffff;
+  width: 75px;
+  height: 75px;
 
   border-radius: 50%;
 
-  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  font-weight: 700;
+  background: #6c63ff;
+  color: white;
+
+  font-size: 32px;
 }
 
-.profile-user-info h1 {
-  margin-bottom: 6px;
-
-  color: #1f2937;
-
-  font-size: 26px;
+.profile-header-info {
+  flex: 1;
 }
 
-.profile-user-info p {
-  color: #888888;
-
-  font-size: 13px;
+.profile-header-info h1 {
+  font-size: 28px;
+  margin-bottom: 7px;
 }
 
+.profile-header-info p {
+  color: #777;
+}
+
+.profile-logout-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background: #fff0f0;
+  color: #e53935;
+
+  border: none;
+
+  padding: 12px 18px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+}
 
 /* =========================
-   PROFILE SECTIONS
+   PROFILE SECTION
 ========================= */
 
 .profile-section {
-  margin-bottom: 25px;
+  background: white;
 
-  padding: 28px;
+  border-radius: 18px;
 
-  background-color: #ffffff;
+  padding: 30px;
 
-  border-radius: 15px;
-
-  box-shadow:
-    0 5px 20px rgba(0, 0, 0, 0.05);
+  margin-bottom: 30px;
 }
 
 .profile-section h2 {
-  margin-bottom: 22px;
-
-  color: #1f2937;
-
-  font-size: 20px;
+  font-size: 23px;
 }
-
 
 /* =========================
    ACCOUNT INFORMATION
@@ -142,486 +167,256 @@
 .profile-info-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(2, 1fr);
+  grid-template-columns: 1fr 1fr;
 
-  gap: 18px;
+  gap: 20px;
+
+  margin-top: 25px;
 }
 
 .profile-info-card {
   display: flex;
-
   align-items: center;
 
   gap: 15px;
 
-  padding: 18px;
+  background: #f8f9fc;
 
-  background-color: #f8f9ff;
+  padding: 20px;
 
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
-.profile-info-icon {
-  width: 42px;
-  height: 42px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  flex-shrink: 0;
-
-  background-color: #eeecff;
-
+.profile-info-card > svg {
+  font-size: 24px;
   color: #6c63ff;
+}
 
-  border-radius: 50%;
+.profile-info-card div {
+  display: flex;
+  flex-direction: column;
 
-  font-size: 15px;
+  gap: 5px;
 }
 
 .profile-info-card span {
-  display: block;
-
-  margin-bottom: 4px;
-
-  color: #888888;
-
-  font-size: 11px;
+  font-size: 13px;
+  color: #777;
 }
 
 .profile-info-card strong {
-  color: #333333;
-
-  font-size: 13px;
-
-  word-break: break-word;
+  font-size: 16px;
 }
 
-
 /* =========================
-   ORDERS
+   ORDER SECTION
 ========================= */
 
-.profile-section-heading {
+.profile-section-header {
   display: flex;
-
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
 }
 
-.profile-section-heading > svg {
-  color: #6c63ff;
-
-  font-size: 24px;
+.profile-section-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.profile-section-heading h2 {
+.profile-section-header h2 svg {
+  color: #6c63ff;
+}
+
+.order-count {
+  background: #f1f0ff;
+  color: #6c63ff;
+
+  padding: 7px 12px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+}
+
+/* =========================
+   EMPTY ORDERS
+========================= */
+
+.profile-empty-orders {
+  margin-top: 30px;
+
+  padding: 50px 20px;
+
+  text-align: center;
+
+  border: 1px dashed #ddd;
+
+  border-radius: 12px;
+}
+
+.profile-empty-orders > svg {
+  font-size: 50px;
+  color: #6c63ff;
+
+  margin-bottom: 15px;
+}
+
+.profile-empty-orders h3 {
+  margin-bottom: 8px;
+}
+
+.profile-empty-orders p {
+  color: #777;
+
+  margin-bottom: 20px;
+}
+
+.profile-shop-button {
+  display: inline-block;
+
+  background: #6c63ff;
+  color: white;
+
+  text-decoration: none;
+
+  padding: 12px 20px;
+
+  border-radius: 9px;
+}
+
+/* =========================
+   ORDER CARDS
+========================= */
+
+.profile-orders {
+  margin-top: 25px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.profile-order-card {
+  border: 1px solid #eee;
+
+  border-radius: 14px;
+
+  overflow: hidden;
+}
+
+/* Order Header */
+
+.profile-order-header {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 20px;
+
+  padding: 20px;
+
+  background: #fafafa;
+}
+
+.profile-order-header div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+.profile-order-header span {
+  font-size: 12px;
+  color: #777;
+}
+
+.profile-order-header strong {
+  font-size: 14px;
+}
+
+.order-status {
+  color: #2e9b5f;
+}
+
+/* Order Items */
+
+.profile-order-items {
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+.profile-order-item {
+  display: grid;
+
+  grid-template-columns: 60px 1fr auto;
+
+  align-items: center;
+
+  gap: 15px;
+}
+
+.profile-order-item img {
+  width: 60px;
+  height: 60px;
+
+  object-fit: contain;
+
+  background: #f5f5f5;
+
+  border-radius: 8px;
+}
+
+.profile-order-item h4 {
   margin-bottom: 5px;
 }
 
-.profile-section-heading p {
-  margin-bottom: 20px;
-
-  color: #888888;
-
-  font-size: 12px;
+.profile-order-item p {
+  font-size: 13px;
+  color: #777;
 }
 
-.empty-orders {
-  padding: 40px 20px;
+/* Total */
 
-  border: 1px dashed #dddddd;
+.profile-order-total {
+  display: flex;
+  justify-content: space-between;
 
-  border-radius: 10px;
+  padding: 20px;
 
-  text-align: center;
-}
+  background: #fafafa;
 
-.empty-orders > svg {
-  margin-bottom: 12px;
-
-  color: #6c63ff;
-
-  font-size: 32px;
-}
-
-.empty-orders h3 {
-  margin-bottom: 7px;
-
-  color: #333333;
+  border-top: 1px solid #eee;
 
   font-size: 17px;
 }
 
-.empty-orders p {
-  margin-bottom: 20px;
-
-  color: #888888;
-
-  font-size: 12px;
-}
-
-.profile-shop-button {
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  height: 40px;
-
-  padding: 0 18px;
-
-  background-color: #6c63ff;
-
-  color: #ffffff;
-
-  border-radius: 6px;
-
-  font-size: 12px;
-
-  font-weight: 600;
-
-  text-decoration: none;
-
-  transition:
-    background-color 0.3s ease,
-    transform 0.2s ease;
-}
-
-.profile-shop-button:hover {
-  background-color: #574fd6;
-
-  transform: translateY(-1px);
-}
-
-
-/* =========================
-   LOGOUT
-========================= */
-
-.profile-logout-section {
-  display: flex;
-
-  justify-content: flex-end;
-
-  margin-top: 10px;
-}
-
-.profile-logout-button {
-  height: 42px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 8px;
-
-  padding: 0 18px;
-
-  background-color: transparent;
-
-  color: #e63946;
-
-  border: 1px solid #e63946;
-
-  border-radius: 7px;
-
-  font-family: inherit;
-
-  font-size: 12px;
-
-  font-weight: 600;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
-
-.profile-logout-button:hover {
-  background-color: #e63946;
-
-  color: #ffffff;
-}
-
-
-/* =========================
-   NOT LOGGED IN
-========================= */
-
-.profile-not-logged-in {
-  min-height: 70vh;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  padding: 40px 20px;
-}
-
-.profile-login-message {
-  width: 100%;
-  max-width: 400px;
-
-  padding: 40px 25px;
-
-  background-color: #ffffff;
-
-  border-radius: 15px;
-
-  box-shadow:
-    0 10px 35px rgba(0, 0, 0, 0.08);
-
-  text-align: center;
-}
-
-.profile-login-message > svg {
-  margin-bottom: 15px;
-
+.profile-order-total strong {
   color: #6c63ff;
-
-  font-size: 35px;
-}
-
-.profile-login-message h1 {
-  margin-bottom: 10px;
-
-  color: #1f2937;
-}
-
-.profile-login-message p {
-  margin-bottom: 25px;
-
-  color: #888888;
-
-  font-size: 13px;
-}
-
-.profile-login-button {
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  height: 42px;
-
-  padding: 0 22px;
-
-  background-color: #6c63ff;
-
-  color: #ffffff;
-
-  border-radius: 7px;
-
-  font-size: 13px;
-
-  font-weight: 600;
-
-  text-decoration: none;
-}
-
-
-/* =========================
-   ORDER HISTORY
-========================= */
-
-.orders-list {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 18px;
-}
-
-.order-card {
-  overflow: hidden;
-
-  border: 1px solid #eeeeee;
-
-  border-radius: 10px;
-}
-
-.order-header {
-  display: flex;
-
-  align-items: center;
-
-  gap: 30px;
-
-  padding: 15px 18px;
-
-  background-color: #f8f9ff;
-
-  border-bottom: 1px solid #eeeeee;
-}
-
-.order-header > div {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 4px;
-}
-
-.order-label {
-  color: #888888;
-
-  font-size: 10px;
-
-  text-transform: uppercase;
-}
-
-.order-header strong {
-  color: #333333;
-
-  font-size: 12px;
-}
-
-.order-status {
-  margin-left: auto;
-
-  padding: 5px 10px;
-
-  background-color: #eeecff;
-
-  color: #6c63ff;
-
-  border-radius: 20px;
-
-  font-size: 11px;
-
-  font-weight: 600;
-}
-
-
-/* ORDER ITEMS */
-
-.order-items {
-  display: flex;
-
-  flex-direction: column;
-}
-
-.order-item {
-  display: flex;
-
-  align-items: center;
-
-  gap: 12px;
-
-  padding: 14px 18px;
-
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.order-item:last-child {
-  border-bottom: none;
-}
-
-.order-item img {
-  width: 50px;
-  height: 50px;
-
-  object-fit: contain;
-}
-
-.order-item div {
-  flex: 1;
-}
-
-.order-item h4 {
-  margin-bottom: 5px;
-
-  color: #333333;
-
-  font-size: 13px;
-}
-
-.order-item p {
-  color: #888888;
-
-  font-size: 11px;
-}
-
-.order-item > strong {
-  color: #333333;
-
-  font-size: 12px;
-}
-
-
-/* ORDER FOOTER */
-
-.order-footer {
-  display: flex;
-
-  align-items: center;
-  justify-content: space-between;
-
-  padding: 15px 18px;
-
-  background-color: #fafafa;
-
-  color: #666666;
-
-  font-size: 12px;
-}
-
-.order-total {
-  color: #333333;
-
-  font-size: 13px;
-}
-
-
-/* MOBILE */
-
-@media (max-width: 650px) {
-
-  .order-header {
-    align-items: flex-start;
-
-    flex-wrap: wrap;
-
-    gap: 15px;
-  }
-
-  .order-status {
-    margin-left: 0;
-  }
-
-  .order-footer {
-    flex-direction: column;
-
-    align-items: flex-start;
-
-    gap: 8px;
-  }
-
 }
 
 /* =========================
    RESPONSIVE
 ========================= */
 
-@media (max-width: 650px) {
-
+@media (max-width: 700px) {
   .profile-page {
-    padding: 30px 15px;
+    padding: 25px 15px;
   }
 
   .profile-header {
-    padding: 22px;
+    flex-wrap: wrap;
+    padding: 20px;
+  }
 
-    flex-direction: column;
-
-    text-align: center;
+  .profile-logout-button {
+    width: 100%;
+    justify-content: center;
   }
 
   .profile-info-grid {
@@ -629,19 +424,32 @@
   }
 
   .profile-section {
-    padding: 22px 18px;
+    padding: 20px;
   }
 
-  .profile-user-info h1 {
-    font-size: 22px;
+  .profile-order-header {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 450px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
   }
 
-  .profile-logout-section {
-    justify-content: center;
+  .profile-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 15px;
   }
 
-  .profile-logout-button {
-    width: 100%;
+  .profile-order-item {
+    grid-template-columns: 50px 1fr;
   }
 
+  .profile-order-item strong {
+    grid-column: 2;
+  }
 }

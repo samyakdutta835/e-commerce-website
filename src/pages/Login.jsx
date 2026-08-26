@@ -1,10 +1,17 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+
+import {
+  Link,
+  useNavigate,
+} from "react-router-dom";
 
 import {
   FaEnvelope,
   FaLock,
+  FaSignInAlt,
 } from "react-icons/fa";
+
+import toast from "react-hot-toast";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -16,74 +23,106 @@ function Login() {
 
   const { login } = useAuth();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+
+  // =========================
+  // FORM STATE
+  // =========================
+
+  const [email, setEmail] =
+    useState("");
+
+  const [password, setPassword] =
+    useState("");
+
+
+  // =========================
+  // SUBMIT
+  // =========================
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
+
     if (!email || !password) {
-      alert("Please enter your email and password.");
+      toast.error(
+        "Please enter your email and password."
+      );
+
       return;
     }
 
-    const result = login(email, password);
+
+    const result = login(
+      email,
+      password
+    );
+
 
     if (result.success) {
-      alert("Login successful!");
+      toast.success(
+        "Login successful!"
+      );
 
-      navigate("/profile");
+      navigate("/");
     } else {
-      alert(result.message);
+      toast.error(
+        result.message
+      );
     }
   };
 
 
   return (
-    <main className="auth-page">
+    <main className="login-page">
 
-      <section className="auth-container">
+      <div className="auth-container">
 
         <div className="auth-card">
 
-          {/* Header */}
+          {/* HEADER */}
 
           <div className="auth-header">
 
-            <h1>Welcome Back</h1>
+            <h1>
+              Welcome Back
+            </h1>
 
             <p>
-              Login to continue shopping with ShopEase.
+              Login to continue shopping.
             </p>
 
           </div>
 
 
-          {/* Login Form */}
+          {/* FORM */}
 
           <form
             className="auth-form"
             onSubmit={handleSubmit}
           >
 
-            {/* Email */}
 
-            <div className="form-group">
+            {/* EMAIL */}
 
-              <label>
+            <div className="auth-input-group">
+
+              <label htmlFor="email">
                 Email Address
               </label>
 
-              <div className="input-wrapper">
+              <div className="auth-input-wrapper">
 
                 <FaEnvelope />
 
                 <input
+                  id="email"
                   type="email"
                   placeholder="Enter your email"
                   value={email}
                   onChange={(event) =>
-                    setEmail(event.target.value)
+                    setEmail(
+                      event.target.value
+                    )
                   }
                 />
 
@@ -92,24 +131,27 @@ function Login() {
             </div>
 
 
-            {/* Password */}
+            {/* PASSWORD */}
 
-            <div className="form-group">
+            <div className="auth-input-group">
 
-              <label>
+              <label htmlFor="password">
                 Password
               </label>
 
-              <div className="input-wrapper">
+              <div className="auth-input-wrapper">
 
                 <FaLock />
 
                 <input
+                  id="password"
                   type="password"
                   placeholder="Enter your password"
                   value={password}
                   onChange={(event) =>
-                    setPassword(event.target.value)
+                    setPassword(
+                      event.target.value
+                    )
                   }
                 />
 
@@ -118,33 +160,39 @@ function Login() {
             </div>
 
 
-            {/* Submit */}
+            {/* LOGIN BUTTON */}
 
             <button
               type="submit"
               className="auth-submit-button"
             >
+
+              <FaSignInAlt />
+
               Login
+
             </button>
 
           </form>
 
 
-          {/* Register Link */}
+          {/* REGISTER */}
 
-          <p className="auth-switch">
+          <div className="auth-footer">
 
-            Don't have an account?
+            <p>
+              Don't have an account?
+            </p>
 
             <Link to="/register">
-              Create Account
+              Create an Account
             </Link>
 
-          </p>
+          </div>
 
         </div>
 
-      </section>
+      </div>
 
     </main>
   );

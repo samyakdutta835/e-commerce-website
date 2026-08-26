@@ -1,63 +1,36 @@
-import { Link, useNavigate } from "react-router-dom";
-
-import { useOrders } from "../context/OrderContext";
+import {
+  Link,
+  useNavigate,
+} from "react-router-dom";
 
 import {
   FaUser,
   FaEnvelope,
-  FaShoppingBag,
   FaSignOutAlt,
+  FaShoppingBag,
   FaArrowLeft,
+  FaBox,
 } from "react-icons/fa";
 
+import toast from "react-hot-toast";
+
 import { useAuth } from "../context/AuthContext";
+import { useOrders } from "../context/OrderContext";
 
 import "./Profile.css";
 
 
 function Profile() {
-  const { user, logout } = useAuth();
-
-  const { orders } = useOrders();
-
   const navigate = useNavigate();
 
-  // =========================
-  // PROTECT PROFILE PAGE
-  // =========================
+  const {
+    user,
+    logout,
+  } = useAuth();
 
-  if (!user) {
-    return (
-      <main className="profile-not-logged-in">
-
-        <div className="profile-login-message">
-
-          <FaUser />
-
-          <h1>
-            Please Login
-          </h1>
-
-          <p>
-            You need to login to view your profile.
-          </p>
-
-          <Link
-            to="/login"
-            className="profile-login-button"
-          >
-            Go to Login
-          </Link>
-
-        </div>
-
-      </main>
-    );
-  }
-
-  const userOrders = orders.filter(
-  (order) => order.userId === user.email
-);
+  const {
+    getUserOrders,
+  } = useOrders();
 
 
   // =========================
@@ -67,16 +40,58 @@ function Profile() {
   const handleLogout = () => {
     logout();
 
+    toast.success(
+      "Logged out successfully!"
+    );
+
     navigate("/");
   };
 
 
   // =========================
-  // GET USER INITIAL
+  // NOT LOGGED IN
   // =========================
 
-  const userInitial =
-    user.name?.charAt(0).toUpperCase() || "U";
+  if (!user) {
+    return (
+      <main className="profile-page">
+
+        <div className="profile-container">
+
+          <div className="profile-not-logged-in">
+
+            <FaUser className="profile-login-icon" />
+
+            <h1>
+              Please Login
+            </h1>
+
+            <p>
+              Login to view your profile and orders.
+            </p>
+
+            <Link
+              to="/login"
+              className="profile-login-button"
+            >
+              Login
+            </Link>
+
+          </div>
+
+        </div>
+
+      </main>
+    );
+  }
+
+
+  // =========================
+  // USER ORDERS
+  // =========================
+
+  const userOrders =
+    getUserOrders(user.email);
 
 
   return (
@@ -85,41 +100,62 @@ function Profile() {
       <div className="profile-container">
 
 
-        {/* Back Button */}
+        {/* BACK */}
 
         <Link
           to="/"
           className="profile-back-button"
         >
+
           <FaArrowLeft />
+
           Back to Home
+
         </Link>
 
 
-        {/* Profile Header */}
+        {/* HEADER */}
 
-        <section className="profile-header">
+        <div className="profile-header">
 
           <div className="profile-avatar">
-            {userInitial}
+
+            <FaUser />
+
           </div>
 
-          <div className="profile-user-info">
+
+          <div className="profile-header-info">
 
             <h1>
               {user.name}
             </h1>
 
             <p>
-              Welcome back to ShopEase!
+              Manage your account and orders.
             </p>
 
           </div>
 
-        </section>
+
+          <button
+            type="button"
+            className="profile-logout-button"
+            onClick={handleLogout}
+          >
+
+            <FaSignOutAlt />
+
+            Logout
+
+          </button>
+
+        </div>
 
 
-        {/* Profile Information */}
+        {/* =========================
+            ACCOUNT INFORMATION
+        ========================= */}
 
         <section className="profile-section">
 
@@ -127,16 +163,13 @@ function Profile() {
             Account Information
           </h2>
 
+
           <div className="profile-info-grid">
 
 
-            {/* Name */}
-
             <div className="profile-info-card">
 
-              <div className="profile-info-icon">
-                <FaUser />
-              </div>
+              <FaUser />
 
               <div>
 
@@ -153,13 +186,9 @@ function Profile() {
             </div>
 
 
-            {/* Email */}
-
             <div className="profile-info-card">
 
-              <div className="profile-info-icon">
-                <FaEnvelope />
-              </div>
+              <FaEnvelope />
 
               <div>
 
@@ -180,192 +209,185 @@ function Profile() {
         </section>
 
 
-        {/* Orders */}
+        {/* =========================
+            ORDER HISTORY
+        ========================= */}
 
         <section className="profile-section">
 
-          <div className="profile-section-heading">
+          <div className="profile-section-header">
 
-            <div>
+            <h2>
+              <FaShoppingBag />
 
-              <h2>
-                My Orders
-              </h2>
+              My Orders
+            </h2>
 
-              <p>
-                View your previous purchases here.
-              </p>
+            <span className="order-count">
 
-            </div>
+              {userOrders.length} Order
+              {userOrders.length !== 1 && "s"}
 
-            <FaShoppingBag />
+            </span>
 
           </div>
 
 
           {userOrders.length === 0 ? (
 
-  <div className="empty-orders">
+            <div className="profile-empty-orders">
 
-    <FaShoppingBag />
+              <FaBox />
 
-    <h3>
-      No Orders Yet
-    </h3>
+              <h3>
+                No Orders Yet
+              </h3>
 
-    <p>
-      Your completed orders will appear here.
-    </p>
+              <p>
+                You haven't placed any orders yet.
+              </p>
 
-    <Link
-      to="/shop"
-      className="profile-shop-button"
-    >
-      Start Shopping
-    </Link>
-
-  </div>
-
-) : (
-
-  <div className="orders-list">
-
-    {userOrders.map((order) => (
-
-      <div
-        className="order-card"
-        key={order.id}
-      >
-
-        {/* ORDER HEADER */}
-
-        <div className="order-header">
-
-          <div>
-
-            <span className="order-label">
-              Order ID
-            </span>
-
-            <strong>
-              #{order.id}
-            </strong>
-
-          </div>
-
-
-          <div>
-
-            <span className="order-label">
-              Order Date
-            </span>
-
-            <strong>
-              {order.orderDate}
-            </strong>
-
-          </div>
-
-
-          <span className="order-status">
-            {order.status}
-          </span>
-
-        </div>
-
-
-        {/* PRODUCTS */}
-
-        <div className="order-items">
-
-          {order.items.map((item) => (
-
-            <div
-              className="order-item"
-              key={item.id}
-            >
-
-              <img
-                src={item.image}
-                alt={item.name}
-              />
-
-              <div>
-
-                <h4>
-                  {item.name}
-                </h4>
-
-                <p>
-                  Quantity: {item.quantity}
-                </p>
-
-              </div>
-
-
-              <strong>
-                ₹
-                {(item.price * item.quantity)
-                  .toLocaleString("en-IN")}
-              </strong>
+              <Link
+                to="/shop"
+                className="profile-shop-button"
+              >
+                Start Shopping
+              </Link>
 
             </div>
 
-          ))}
+          ) : (
 
-        </div>
+            <div className="profile-orders">
 
+              {userOrders.map((order) => (
 
-        {/* ORDER FOOTER */}
-
-        <div className="order-footer">
-
-          <span>
-            Payment:{" "}
-
-            <strong>
-              {order.paymentMethod.toUpperCase()}
-            </strong>
-          </span>
+                <div
+                  className="profile-order-card"
+                  key={order.id}
+                >
 
 
-          <span className="order-total">
+                  {/* ORDER HEADER */}
 
-            Total:{" "}
+                  <div className="profile-order-header">
 
-            <strong>
-              ₹{order.total.toLocaleString("en-IN")}
-            </strong>
+                    <div>
 
-          </span>
+                      <span>
+                        Order ID
+                      </span>
 
-        </div>
+                      <strong>
+                        #{order.id}
+                      </strong>
 
-      </div>
-
-    ))}
-
-  </div>
-
-)}
-        </section>
+                    </div>
 
 
-        {/* Logout */}
+                    <div>
 
-        <section className="profile-logout-section">
+                      <span>
+                        Order Date
+                      </span>
 
-          <button
-            type="button"
-            className="profile-logout-button"
-            onClick={handleLogout}
-          >
+                      <strong>
+                        {order.orderDate}
+                      </strong>
 
-            <FaSignOutAlt />
+                    </div>
 
-            Logout
 
-          </button>
+                    <div>
+
+                      <span>
+                        Status
+                      </span>
+
+                      <strong className="order-status">
+                        {order.status}
+                      </strong>
+
+                    </div>
+
+                  </div>
+
+
+                  {/* ORDER ITEMS */}
+
+                  <div className="profile-order-items">
+
+                    {order.items.map((item) => (
+
+                      <div
+                        className="profile-order-item"
+                        key={item.id}
+                      >
+
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                        />
+
+
+                        <div>
+
+                          <h4>
+                            {item.name}
+                          </h4>
+
+                          <p>
+                            Quantity: {item.quantity}
+                          </p>
+
+                        </div>
+
+
+                        <strong>
+
+                          ₹
+                          {(
+                            item.price *
+                            item.quantity
+                          ).toLocaleString(
+                            "en-IN"
+                          )}
+
+                        </strong>
+
+                      </div>
+
+                    ))}
+
+                  </div>
+
+
+                  {/* ORDER TOTAL */}
+
+                  <div className="profile-order-total">
+
+                    <span>
+                      Total Amount
+                    </span>
+
+                    <strong>
+
+                      ₹
+                      {order.total.toLocaleString(
+                        "en-IN"
+                      )}
+
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              ))}
+
+            </div>
+
+          )}
 
         </section>
 

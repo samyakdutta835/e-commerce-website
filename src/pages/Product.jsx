@@ -1,8 +1,9 @@
 import { useState } from "react";
 
-import { Link, useParams } from "react-router-dom";
-
-
+import {
+  Link,
+  useParams,
+} from "react-router-dom";
 
 import {
   FaHeart,
@@ -12,6 +13,8 @@ import {
   FaPlus,
   FaArrowLeft,
 } from "react-icons/fa";
+
+import toast from "react-hot-toast";
 
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
@@ -24,11 +27,6 @@ import "./Product.css";
 function Product() {
   const { id } = useParams();
 
-  // Find product using URL ID
-  const product = products.find(
-    (item) => item.id === Number(id)
-  );
-
   const { addToCart } = useCart();
 
   const {
@@ -38,6 +36,15 @@ function Product() {
   } = useWishlist();
 
   const [quantity, setQuantity] = useState(1);
+
+
+  // =========================
+  // FIND PRODUCT
+  // =========================
+
+  const product = products.find(
+    (item) => item.id === Number(id)
+  );
 
 
   // =========================
@@ -55,7 +62,8 @@ function Product() {
           </h1>
 
           <p>
-            Sorry, we couldn't find the product you're looking for.
+            Sorry, we couldn't find the product
+            you're looking for.
           </p>
 
           <Link to="/shop">
@@ -73,11 +81,15 @@ function Product() {
   // DISCOUNT
   // =========================
 
-  const discount = Math.round(
-    ((product.oldPrice - product.price) /
-      product.oldPrice) *
-      100
-  );
+  const discount =
+    product.oldPrice
+      ? Math.round(
+          (
+            (product.oldPrice - product.price) /
+            product.oldPrice
+          ) * 100
+        )
+      : 0;
 
 
   // =========================
@@ -85,16 +97,31 @@ function Product() {
   // =========================
 
   const increaseQuantity = () => {
-    setQuantity(quantity + 1);
+    setQuantity((currentQuantity) =>
+      currentQuantity + 1
+    );
   };
 
 
   const decreaseQuantity = () => {
+    setQuantity((currentQuantity) =>
+      currentQuantity > 1
+        ? currentQuantity - 1
+        : 1
+    );
+  };
 
-    if (quantity > 1) {
-      setQuantity(quantity - 1);
-    }
 
+  // =========================
+  // ADD TO CART
+  // =========================
+
+  const handleAddToCart = () => {
+    addToCart(product, quantity);
+
+    toast.success(
+      `${product.name} added to cart!`
+    );
   };
 
 
@@ -103,51 +130,41 @@ function Product() {
   // =========================
 
   const handleWishlist = () => {
-
     if (isInWishlist(product.id)) {
-
       removeFromWishlist(product.id);
 
+      toast.success(
+        `${product.name} removed from wishlist`
+      );
     } else {
-
       addToWishlist(product);
 
+      toast.success(
+        `${product.name} added to wishlist!`
+      );
     }
-
   };
 
-
-  // =========================
-  // UI
-  // =========================
 
   return (
     <main className="product-page">
 
-
-      {/* =========================
-          BACK BUTTON
-      ========================= */}
-
       <div className="product-container">
+
+        {/* BACK BUTTON */}
 
         <Link
           to="/shop"
           className="product-back-button"
         >
-
           <FaArrowLeft />
-
           Back to Shop
-
         </Link>
 
       </div>
 
 
-      {/* =========================
-          PRODUCT DETAILS
-      ========================= */}
+      {/* PRODUCT DETAILS */}
 
       <section className="product-details-section">
 
@@ -156,9 +173,7 @@ function Product() {
           <div className="product-details">
 
 
-            {/* =========================
-                PRODUCT IMAGE
-            ========================= */}
+            {/* PRODUCT IMAGE */}
 
             <div className="product-details-image">
 
@@ -176,30 +191,21 @@ function Product() {
             </div>
 
 
-            {/* =========================
-                PRODUCT INFORMATION
-            ========================= */}
+            {/* PRODUCT INFORMATION */}
 
             <div className="product-details-info">
-
-
-              {/* Category */}
 
               <span className="product-details-category">
                 {product.category}
               </span>
 
 
-              {/* Name */}
-
               <h1>
                 {product.name}
               </h1>
 
 
-              {/* =========================
-                  RATING
-              ========================= */}
+              {/* RATING */}
 
               <div className="product-details-rating">
 
@@ -224,9 +230,7 @@ function Product() {
               </div>
 
 
-              {/* =========================
-                  PRICE
-              ========================= */}
+              {/* PRICE */}
 
               <div className="product-details-price">
 
@@ -234,20 +238,35 @@ function Product() {
                   ₹{product.price.toLocaleString("en-IN")}
                 </span>
 
-                <span className="details-old-price">
-                  ₹{product.oldPrice.toLocaleString("en-IN")}
-                </span>
 
-                <span className="details-discount">
-                  {discount}% OFF
-                </span>
+                {product.oldPrice && (
+
+                  <span className="details-old-price">
+
+                    ₹
+                    {product.oldPrice.toLocaleString(
+                      "en-IN"
+                    )}
+
+                  </span>
+
+                )}
+
+
+                {product.oldPrice && (
+
+                  <span className="details-discount">
+
+                    {discount}% OFF
+
+                  </span>
+
+                )}
 
               </div>
 
 
-              {/* =========================
-                  DESCRIPTION
-              ========================= */}
+              {/* DESCRIPTION */}
 
               <p className="product-description">
 
@@ -255,9 +274,9 @@ function Product() {
 
                 {product.name}.
 
-                {" "}Designed for comfort,
-                reliability, and everyday use, this product
-                is a great addition to your collection.
+                Designed for comfort, reliability,
+                and everyday use, this product is a
+                great addition to your collection.
 
               </p>
 
@@ -265,15 +284,14 @@ function Product() {
               <div className="product-divider"></div>
 
 
-              {/* =========================
-                  QUANTITY
-              ========================= */}
+              {/* QUANTITY */}
 
               <div className="quantity-section">
 
                 <span>
                   Quantity:
                 </span>
+
 
                 <div className="quantity-control">
 
@@ -285,9 +303,11 @@ function Product() {
                     <FaMinus />
                   </button>
 
+
                   <span>
                     {quantity}
                   </span>
+
 
                   <button
                     type="button"
@@ -302,30 +322,14 @@ function Product() {
               </div>
 
 
-              {/* =========================
-                  ACTION BUTTONS
-              ========================= */}
+              {/* ACTION BUTTONS */}
 
               <div className="product-actions">
-
-
-                {/* Add To Cart */}
 
                 <button
                   type="button"
                   className="product-add-cart"
-                  onClick={() => {
-
-                    addToCart(
-                      product,
-                      quantity
-                    );
-
-                    alert(
-                      `${product.name} added to cart!`
-                    );
-
-                  }}
+                  onClick={handleAddToCart}
                 >
 
                   <FaShoppingCart />
@@ -335,8 +339,6 @@ function Product() {
                 </button>
 
 
-                {/* Wishlist */}
-
                 <button
                   type="button"
                   className={
@@ -345,11 +347,7 @@ function Product() {
                       : "product-wishlist-button"
                   }
                   onClick={handleWishlist}
-                  aria-label={
-                    isInWishlist(product.id)
-                      ? "Remove from wishlist"
-                      : "Add to wishlist"
-                  }
+                  aria-label="Wishlist"
                 >
 
                   <FaHeart />
@@ -359,21 +357,26 @@ function Product() {
               </div>
 
 
-              {/* =========================
-                  BUY NOW
-              ========================= */}
+              {/* BUY NOW */}
 
               <button
                 type="button"
                 className="buy-now-button"
+                onClick={() => {
+                  addToCart(product, quantity);
+
+                  toast.success(
+                    "Product added to cart!"
+                  );
+                }}
               >
+
                 Buy Now
+
               </button>
 
 
-              {/* =========================
-                  PRODUCT INFORMATION
-              ========================= */}
+              {/* EXTRA INFO */}
 
               <div className="product-extra-info">
 

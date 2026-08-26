@@ -1,204 +1,334 @@
 import { Link } from "react-router-dom";
 import {
+  FaShoppingCart,
+  FaTrash,
+  FaMinus,
+  FaPlus,
   FaArrowLeft,
-  FaShoppingBag,
 } from "react-icons/fa";
+
+import toast from "react-hot-toast";
 
 import { useCart } from "../context/CartContext";
 
-import CartItem from "../components/CartItem";
-
 import "./Cart.css";
+
 
 function Cart() {
   const {
     cartItems,
     cartTotal,
+    increaseQuantity,
+    decreaseQuantity,
+    removeFromCart,
+    clearCart,
   } = useCart();
 
-  // Empty cart
+
+  // =========================
+  // REMOVE ITEM
+  // =========================
+
+  const handleRemoveFromCart = (item) => {
+    removeFromCart(item.id);
+
+    toast.success(
+      `${item.name} removed from cart`
+    );
+  };
+
+
+  // =========================
+  // CLEAR CART
+  // =========================
+
+  const handleClearCart = () => {
+    if (cartItems.length === 0) {
+      toast.error("Your cart is already empty.");
+      return;
+    }
+
+    clearCart();
+
+    toast.success("Cart cleared successfully!");
+  };
+
+
+  // =========================
+  // EMPTY CART
+  // =========================
+
   if (cartItems.length === 0) {
     return (
       <main className="cart-page">
 
-        <section className="empty-cart">
+        <div className="cart-container">
 
-          <div className="empty-cart-icon">
-            <FaShoppingBag />
+          <div className="empty-cart">
+
+            <FaShoppingCart className="empty-cart-icon" />
+
+            <h1>
+              Your Cart is Empty
+            </h1>
+
+            <p>
+              Looks like you haven't added anything
+              to your cart yet.
+            </p>
+
+            <Link
+              to="/shop"
+              className="continue-shopping-button"
+            >
+              <FaArrowLeft />
+              Continue Shopping
+            </Link>
+
           </div>
 
-          <h1>
-            Your Cart is Empty
-          </h1>
-
-          <p>
-            Looks like you haven't added
-            anything to your cart yet.
-          </p>
-
-          <Link
-            to="/shop"
-            className="continue-shopping-button"
-          >
-            Start Shopping
-          </Link>
-
-        </section>
+        </div>
 
       </main>
     );
   }
 
+
   return (
     <main className="cart-page">
 
-      {/* =========================
-          HEADER
-      ========================= */}
+      <div className="cart-container">
 
-      <section className="cart-header">
+        {/* HEADER */}
 
-        <div className="cart-container">
+        <div className="cart-header">
 
-          <span>
-            Your Shopping Cart
-          </span>
+          <div>
 
-          <h1>
-            Shopping Cart
-          </h1>
+            <h1>
+              Shopping Cart
+            </h1>
 
-          <p>
-            Review your items before checkout.
-          </p>
+            <p>
+              {cartItems.length} product
+              {cartItems.length !== 1 && "s"} in
+              your cart
+            </p>
+
+          </div>
+
+
+          <button
+            type="button"
+            className="clear-cart-button"
+            onClick={handleClearCart}
+          >
+            <FaTrash />
+            Clear Cart
+          </button>
 
         </div>
 
-      </section>
+
+        {/* CART CONTENT */}
+
+        <div className="cart-content">
 
 
-      {/* =========================
-          CART CONTENT
-      ========================= */}
+          {/* CART ITEMS */}
 
-      <section className="cart-content-section">
+          <div className="cart-items">
 
-        <div className="cart-container">
+            {cartItems.map((item) => (
 
-          {/* Back to Shop */}
-          <Link
-            to="/shop"
-            className="cart-back-link"
-          >
-            <FaArrowLeft />
-            Continue Shopping
-          </Link>
+              <div
+                className="cart-item"
+                key={item.id}
+              >
 
+                {/* IMAGE */}
 
-          <div className="cart-layout">
+                <div className="cart-item-image">
 
-            {/* =========================
-                CART ITEMS
-            ========================= */}
-
-            <div className="cart-items-section">
-
-              <div className="cart-items-heading">
-
-                <h2>
-                  Cart Items
-                </h2>
-
-                <span>
-                  {cartItems.length}{" "}
-                  {cartItems.length === 1
-                    ? "Product"
-                    : "Products"}
-                </span>
-
-              </div>
-
-
-              <div className="cart-items-list">
-
-                {cartItems.map((item) => (
-                  <CartItem
-                    key={item.id}
-                    item={item}
+                  <img
+                    src={item.image}
+                    alt={item.name}
                   />
-                ))}
+
+                </div>
+
+
+                {/* INFORMATION */}
+
+                <div className="cart-item-info">
+
+                  <span className="cart-item-category">
+                    {item.category}
+                  </span>
+
+                  <Link
+                    to={`/product/${item.id}`}
+                    className="cart-item-name"
+                  >
+                    {item.name}
+                  </Link>
+
+                  <span className="cart-item-price">
+                    ₹
+                    {item.price.toLocaleString(
+                      "en-IN"
+                    )}
+                  </span>
+
+                </div>
+
+
+                {/* QUANTITY */}
+
+                <div className="cart-quantity">
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      decreaseQuantity(item.id)
+                    }
+                    aria-label="Decrease quantity"
+                  >
+                    <FaMinus />
+                  </button>
+
+
+                  <span>
+                    {item.quantity}
+                  </span>
+
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      increaseQuantity(item.id)
+                    }
+                    aria-label="Increase quantity"
+                  >
+                    <FaPlus />
+                  </button>
+
+                </div>
+
+
+                {/* TOTAL */}
+
+                <div className="cart-item-total">
+
+                  ₹
+                  {(
+                    item.price *
+                    item.quantity
+                  ).toLocaleString("en-IN")}
+
+                </div>
+
+
+                {/* REMOVE */}
+
+                <button
+                  type="button"
+                  className="remove-cart-item"
+                  onClick={() =>
+                    handleRemoveFromCart(item)
+                  }
+                  aria-label="Remove item"
+                >
+                  <FaTrash />
+                </button>
 
               </div>
+
+            ))}
+
+          </div>
+
+
+          {/* ORDER SUMMARY */}
+
+          <aside className="cart-summary">
+
+            <h2>
+              Order Summary
+            </h2>
+
+
+            <div className="summary-row">
+
+              <span>
+                Subtotal
+              </span>
+
+              <span>
+                ₹
+                {cartTotal.toLocaleString(
+                  "en-IN"
+                )}
+              </span>
 
             </div>
 
 
-            {/* =========================
-                SUMMARY
-            ========================= */}
+            <div className="summary-row">
 
-            <aside className="cart-summary">
+              <span>
+                Shipping
+              </span>
 
-              <h2>
-                Order Summary
-              </h2>
+              <span>
+                Free
+              </span>
 
-              <div className="summary-row">
-
-                <span>
-                  Subtotal
-                </span>
-
-                <strong>
-                  ₹{cartTotal.toLocaleString("en-IN")}
-                </strong>
-
-              </div>
+            </div>
 
 
-              <div className="summary-row">
-
-                <span>
-                  Shipping
-                </span>
-
-                <strong className="free-shipping">
-                  FREE
-                </strong>
-
-              </div>
+            <div className="summary-divider"></div>
 
 
-              <div className="summary-divider"></div>
+            <div className="summary-total">
+
+              <span>
+                Total
+              </span>
+
+              <span>
+                ₹
+                {cartTotal.toLocaleString(
+                  "en-IN"
+                )}
+              </span>
+
+            </div>
 
 
-              <div className="summary-total">
-
-                <span>
-                  Total
-                </span>
-
-                <strong>
-                  ₹{cartTotal.toLocaleString("en-IN")}
-                </strong>
-
-              </div>
+            <Link
+              to="/checkout"
+              className="checkout-button"
+            >
+              Proceed to Checkout
+            </Link>
 
 
-              <Link
-                to="/checkout"
-                className="checkout-button"
-              >
-                Proceed to Checkout
-              </Link>
+            <Link
+              to="/shop"
+              className="cart-continue-shopping"
+            >
+              <FaArrowLeft />
 
-            </aside>
+              Continue Shopping
 
-          </div>
+            </Link>
+
+          </aside>
 
         </div>
 
-      </section>
+      </div>
 
     </main>
   );

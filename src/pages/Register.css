@@ -1,210 +1,155 @@
-.auth-page {
-  min-height: 80vh;
-
+.register-page {
+  min-height: calc(100vh - 70px);
   display: flex;
-
   align-items: center;
   justify-content: center;
 
-  padding: 60px 20px;
+  padding: 50px 20px;
 
-  background:
-    linear-gradient(
-      135deg,
-      #f8f9ff,
-      #eeecff
-    );
+  background: #f8f9fc;
 }
 
-.auth-container {
+.register-page .auth-container {
   width: 100%;
-  max-width: 450px;
+  max-width: 520px;
 }
 
-.auth-card {
+.register-page .auth-card {
+  background: white;
   padding: 40px;
-
-  background-color: #ffffff;
-
-  border: 1px solid #eeeeee;
-
-  border-radius: 15px;
+  border-radius: 18px;
 
   box-shadow:
-    0 15px 40px rgba(0, 0, 0, 0.08);
+    0 10px 35px
+    rgba(0, 0, 0, 0.08);
 }
 
-.auth-header {
-  margin-bottom: 30px;
-
+.register-page .auth-header {
   text-align: center;
+  margin-bottom: 30px;
 }
 
-.auth-header h1 {
-  margin-bottom: 8px;
-
-  color: #1f2937;
-
-  font-size: 28px;
+.register-page .auth-header h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+  color: #222;
 }
 
-.auth-header p {
-  color: #888888;
-
-  font-size: 13px;
+.register-page .auth-header p {
+  color: #777;
 }
 
-
-/* =========================
-   FORM
-========================= */
-
-.auth-form {
+.register-page .auth-form {
   display: flex;
-
   flex-direction: column;
-
   gap: 18px;
 }
 
-.form-group {
+.register-page .auth-input-group {
   display: flex;
-
   flex-direction: column;
-
-  gap: 7px;
+  gap: 8px;
 }
 
-.form-group label {
-  color: #444444;
-
-  font-size: 12px;
-
+.register-page .auth-input-group label {
+  font-size: 14px;
   font-weight: 600;
+  color: #333;
 }
 
-.input-wrapper {
+.register-page .auth-input-wrapper {
   position: relative;
-
   display: flex;
-
   align-items: center;
 }
 
-.input-wrapper svg {
+.register-page .auth-input-wrapper svg {
   position: absolute;
-
-  left: 13px;
-
-  color: #999999;
-
-  font-size: 13px;
+  left: 15px;
+  color: #888;
 }
 
-.input-wrapper input {
+.register-page .auth-input-wrapper input {
   width: 100%;
 
-  height: 45px;
+  padding:
+    14px
+    15px
+    14px
+    45px;
 
-  padding: 0 15px 0 40px;
-
-  border: 1px solid #dddddd;
-
-  border-radius: 7px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
 
   outline: none;
 
-  font-family: inherit;
+  font-size: 15px;
 
-  font-size: 13px;
-
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: 0.3s;
 }
 
-.input-wrapper input:focus {
+.register-page .auth-input-wrapper input:focus {
   border-color: #6c63ff;
 
   box-shadow:
-    0 0 0 3px rgba(108, 99, 255, 0.1);
+    0 0 0 3px
+    rgba(108, 99, 255, 0.1);
 }
 
-
-/* =========================
-   BUTTON
-========================= */
-
-.auth-submit-button {
-  width: 100%;
-
-  height: 46px;
-
+.register-page .auth-submit-button {
   margin-top: 5px;
 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: #6c63ff;
+  color: white;
+
   border: none;
+  border-radius: 10px;
 
-  border-radius: 7px;
+  padding: 14px;
 
-  background-color: #6c63ff;
-
-  color: #ffffff;
-
-  font-family: inherit;
-
-  font-size: 13px;
-
+  font-size: 16px;
   font-weight: 600;
 
-  transition:
-    background-color 0.3s ease,
-    transform 0.3s ease;
+  cursor: pointer;
+
+  transition: 0.3s;
 }
 
-.auth-submit-button:hover {
-  background-color: #574fd6;
-
-  transform: translateY(-2px);
+.register-page .auth-submit-button:hover {
+  background: #574ee5;
 }
 
-
-/* =========================
-   SWITCH
-========================= */
-
-.auth-switch {
-  margin-top: 22px;
-
-  color: #888888;
-
-  font-size: 12px;
-
+.register-page .auth-footer {
   text-align: center;
+  margin-top: 25px;
 }
 
-.auth-switch a {
-  margin-left: 5px;
+.register-page .auth-footer p {
+  color: #777;
+  margin-bottom: 8px;
+}
 
+.register-page .auth-footer a {
   color: #6c63ff;
-
   font-weight: 600;
-
   text-decoration: none;
 }
 
-
-/* =========================
-   MOBILE
-========================= */
+.register-page .auth-footer a:hover {
+  text-decoration: underline;
+}
 
 @media (max-width: 500px) {
-
-  .auth-page {
-    padding: 40px 15px;
+  .register-page {
+    padding: 30px 15px;
   }
 
-  .auth-card {
-    padding: 28px 20px;
+  .register-page .auth-card {
+    padding: 25px 20px;
   }
-
 }
