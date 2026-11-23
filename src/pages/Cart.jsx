@@ -1,335 +1,66 @@
 import { Link } from "react-router-dom";
-import {
-  FaShoppingCart,
-  FaTrash,
-  FaMinus,
-  FaPlus,
-  FaArrowLeft,
-} from "react-icons/fa";
-
+import { FaShoppingCart, FaTrash, FaArrowLeft, FaShieldAlt } from "react-icons/fa";
 import toast from "react-hot-toast";
-
-import { useCart } from "../context/CartContext";
-
+import { useCart, FREE_SHIPPING_THRESHOLD } from "../context/CartContext";
+import CartItem from "../components/CartItem";
+import { formatCurrency } from "../utils/storage";
 import "./Cart.css";
 
-
 function Cart() {
-  const {
-    cartItems,
-    cartTotal,
-    increaseQuantity,
-    decreaseQuantity,
-    removeFromCart,
-    clearCart,
-  } = useCart();
-
-
-  // =========================
-  // REMOVE ITEM
-  // =========================
-
-  const handleRemoveFromCart = (item) => {
-    removeFromCart(item.id);
-
-    toast.success(
-      `${item.name} removed from cart`
-    );
-  };
-
-
-  // =========================
-  // CLEAR CART
-  // =========================
+  const { cartItems, cartTotal, shippingCost, orderTotal, clearCart } = useCart();
 
   const handleClearCart = () => {
-    if (cartItems.length === 0) {
-      toast.error("Your cart is already empty.");
-      return;
-    }
-
+    if (!cartItems.length) return;
     clearCart();
-
-    toast.success("Cart cleared successfully!");
+    toast.success("Your cart has been cleared.");
   };
 
-
-  // =========================
-  // EMPTY CART
-  // =========================
-
-  if (cartItems.length === 0) {
+  if (!cartItems.length) {
     return (
       <main className="cart-page">
-
         <div className="cart-container">
-
           <div className="empty-cart">
-
             <FaShoppingCart className="empty-cart-icon" />
-
-            <h1>
-              Your Cart is Empty
-            </h1>
-
-            <p>
-              Looks like you haven't added anything
-              to your cart yet.
-            </p>
-
-            <Link
-              to="/shop"
-              className="continue-shopping-button"
-            >
-              <FaArrowLeft />
-              Continue Shopping
-            </Link>
-
+            <h1>Your cart is waiting</h1>
+            <p>There’s nothing here yet. Explore the collection and add something you love.</p>
+            <Link to="/shop" className="continue-shopping-button"><FaArrowLeft /> Explore products</Link>
           </div>
-
         </div>
-
       </main>
     );
   }
 
+  const amountToFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - cartTotal);
+  const shippingProgress = Math.min(100, (cartTotal / FREE_SHIPPING_THRESHOLD) * 100);
 
   return (
     <main className="cart-page">
-
       <div className="cart-container">
-
-        {/* HEADER */}
-
         <div className="cart-header">
-
-          <div>
-
-            <h1>
-              Shopping Cart
-            </h1>
-
-            <p>
-              {cartItems.length} product
-              {cartItems.length !== 1 && "s"} in
-              your cart
-            </p>
-
-          </div>
-
-
-          <button
-            type="button"
-            className="clear-cart-button"
-            onClick={handleClearCart}
-          >
-            <FaTrash />
-            Clear Cart
-          </button>
-
+          <div><span className="page-eyebrow">Your bag</span><h1>Shopping Cart</h1><p>{cartItems.reduce((count, item) => count + item.quantity, 0)} items ready for checkout</p></div>
+          <button type="button" className="clear-cart-button" onClick={handleClearCart}><FaTrash /> Clear cart</button>
         </div>
 
-
-        {/* CART CONTENT */}
+        <div className="shipping-progress-card">
+          {amountToFreeShipping > 0 ? <p>Add <strong>{formatCurrency(amountToFreeShipping)}</strong> more to unlock free shipping.</p> : <p><strong>You’ve unlocked free shipping!</strong></p>}
+          <div className="shipping-progress-track"><span style={{ width: `${shippingProgress}%` }} /></div>
+        </div>
 
         <div className="cart-content">
-
-
-          {/* CART ITEMS */}
-
-          <div className="cart-items">
-
-            {cartItems.map((item) => (
-
-              <div
-                className="cart-item"
-                key={item.id}
-              >
-
-                {/* IMAGE */}
-
-                <div className="cart-item-image">
-
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                  />
-
-                </div>
-
-
-                {/* INFORMATION */}
-
-                <div className="cart-item-info">
-
-                  <span className="cart-item-category">
-                    {item.category}
-                  </span>
-
-                  <Link
-                    to={`/product/${item.id}`}
-                    className="cart-item-name"
-                  >
-                    {item.name}
-                  </Link>
-
-                  <span className="cart-item-price">
-                    ₹
-                    {item.price.toLocaleString(
-                      "en-IN"
-                    )}
-                  </span>
-
-                </div>
-
-
-                {/* QUANTITY */}
-
-                <div className="cart-quantity">
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      decreaseQuantity(item.id)
-                    }
-                    aria-label="Decrease quantity"
-                  >
-                    <FaMinus />
-                  </button>
-
-
-                  <span>
-                    {item.quantity}
-                  </span>
-
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      increaseQuantity(item.id)
-                    }
-                    aria-label="Increase quantity"
-                  >
-                    <FaPlus />
-                  </button>
-
-                </div>
-
-
-                {/* TOTAL */}
-
-                <div className="cart-item-total">
-
-                  ₹
-                  {(
-                    item.price *
-                    item.quantity
-                  ).toLocaleString("en-IN")}
-
-                </div>
-
-
-                {/* REMOVE */}
-
-                <button
-                  type="button"
-                  className="remove-cart-item"
-                  onClick={() =>
-                    handleRemoveFromCart(item)
-                  }
-                  aria-label="Remove item"
-                >
-                  <FaTrash />
-                </button>
-
-              </div>
-
-            ))}
-
-          </div>
-
-
-          {/* ORDER SUMMARY */}
-
+          <div className="cart-items">{cartItems.map((item) => <CartItem key={item.id} item={item} />)}</div>
           <aside className="cart-summary">
-
-            <h2>
-              Order Summary
-            </h2>
-
-
-            <div className="summary-row">
-
-              <span>
-                Subtotal
-              </span>
-
-              <span>
-                ₹
-                {cartTotal.toLocaleString(
-                  "en-IN"
-                )}
-              </span>
-
-            </div>
-
-
-            <div className="summary-row">
-
-              <span>
-                Shipping
-              </span>
-
-              <span>
-                Free
-              </span>
-
-            </div>
-
-
-            <div className="summary-divider"></div>
-
-
-            <div className="summary-total">
-
-              <span>
-                Total
-              </span>
-
-              <span>
-                ₹
-                {cartTotal.toLocaleString(
-                  "en-IN"
-                )}
-              </span>
-
-            </div>
-
-
-            <Link
-              to="/checkout"
-              className="checkout-button"
-            >
-              Proceed to Checkout
-            </Link>
-
-
-            <Link
-              to="/shop"
-              className="cart-continue-shopping"
-            >
-              <FaArrowLeft />
-
-              Continue Shopping
-
-            </Link>
-
+            <h2>Order summary</h2>
+            <div className="summary-row"><span>Subtotal</span><span>{formatCurrency(cartTotal)}</span></div>
+            <div className="summary-row"><span>Shipping</span><span>{shippingCost === 0 ? "Free" : formatCurrency(shippingCost)}</span></div>
+            <div className="summary-divider" />
+            <div className="summary-total"><span>Total</span><span>{formatCurrency(orderTotal)}</span></div>
+            <p className="summary-shipping-note">{FREE_SHIPPING_THRESHOLD > cartTotal ? `Free shipping on orders over ${formatCurrency(FREE_SHIPPING_THRESHOLD)}.` : "Your order qualifies for free shipping."}</p>
+            <Link to="/checkout" className="checkout-button">Continue to checkout</Link>
+            <Link to="/shop" className="cart-continue-shopping"><FaArrowLeft /> Continue shopping</Link>
+            <div className="cart-secure-note"><FaShieldAlt /><span>Demo checkout. No real payment is collected.</span></div>
           </aside>
-
         </div>
-
       </div>
-
     </main>
   );
 }

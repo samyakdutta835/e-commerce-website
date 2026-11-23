@@ -3,6 +3,7 @@ import { useState } from "react";
 import {
   Link,
   useNavigate,
+  useLocation,
 } from "react-router-dom";
 
 import {
@@ -21,6 +22,7 @@ import "./Register.css";
 
 function Register() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { register } = useAuth();
 
@@ -46,13 +48,13 @@ function Register() {
   // SUBMIT
   // =========================
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
 
     if (
-      !name ||
-      !email ||
+      !name.trim() ||
+      !email.trim() ||
       !password ||
       !confirmPassword
     ) {
@@ -64,6 +66,11 @@ function Register() {
     }
 
 
+    if (password.length < 8) {
+      toast.error("Password must contain at least 8 characters.");
+      return;
+    }
+
     if (password !== confirmPassword) {
       toast.error(
         "Passwords do not match."
@@ -73,11 +80,7 @@ function Register() {
     }
 
 
-    const result = register(
-      name,
-      email,
-      password
-    );
+    const result = await register(name, email, password);
 
 
     if (result.success) {
@@ -85,7 +88,7 @@ function Register() {
         "Account created successfully!"
       );
 
-      navigate("/");
+      navigate(location.state?.from || "/", { replace: true });
     } else {
       toast.error(
         result.message
@@ -142,6 +145,9 @@ function Register() {
                   type="text"
                   placeholder="Enter your full name"
                   value={name}
+                  autoComplete="name"
+                  minLength={2}
+                  required
                   onChange={(event) =>
                     setName(
                       event.target.value
@@ -171,6 +177,8 @@ function Register() {
                   type="email"
                   placeholder="Enter your email"
                   value={email}
+                  autoComplete="email"
+                  required
                   onChange={(event) =>
                     setEmail(
                       event.target.value
@@ -200,6 +208,9 @@ function Register() {
                   type="password"
                   placeholder="Create a password"
                   value={password}
+                  autoComplete="new-password"
+                  minLength={8}
+                  required
                   onChange={(event) =>
                     setPassword(
                       event.target.value
@@ -229,6 +240,8 @@ function Register() {
                   type="password"
                   placeholder="Confirm your password"
                   value={confirmPassword}
+                  autoComplete="new-password"
+                  required
                   onChange={(event) =>
                     setConfirmPassword(
                       event.target.value
@@ -265,7 +278,7 @@ function Register() {
               Already have an account?
             </p>
 
-            <Link to="/login">
+            <Link to="/login" state={location.state}>
               Login Instead
             </Link>
 

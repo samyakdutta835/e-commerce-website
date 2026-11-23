@@ -1,322 +1,103 @@
 import { Link } from "react-router-dom";
-
 import Hero from "../components/Hero";
 import CategoryCard from "../components/CategoryCard";
 import ProductCard from "../components/ProductCard";
 import Newsletter from "../components/Newsletter";
-
 import products from "../data/products";
-
 import "./Home.css";
 
+const categoryIcons = {
+  Electronics: "🎧",
+  Fashion: "👜",
+  Shoes: "👟",
+  Home: "🏡",
+};
+
+const features = [
+  { id: 1, icon: "🚚", title: "Reliable Delivery", description: "Clear delivery updates and careful handling for every order." },
+  { id: 2, icon: "🔒", title: "A Safer Experience", description: "Your demo account data stays in this browser. Real payments are not enabled." },
+  { id: 3, icon: "↩️", title: "Helpful Support", description: "A simple shopping experience from discovery through checkout." },
+  { id: 4, icon: "⭐", title: "Curated Finds", description: "Explore a focused collection across everyday categories." },
+];
+
 function Home() {
+  const categories = [...new Set(products.map((product) => product.category))].map((name, index) => ({
+    id: `${name}-${index}`,
+    name,
+    icon: categoryIcons[name] || "🛍️",
+    items: products.filter((product) => product.category === name).length,
+  }));
 
-  // category section starts from here
-
-  const categories = [
-    {
-      id: 1,
-      name: "Electronics",
-      icon: "📱",
-      items: 120,
-    },
-    {
-      id: 2,
-      name: "Fashion",
-      icon: "👕",
-      items: 250,
-    },
-    {
-      id: 3,
-      name: "Beauty",
-      icon: "💄",
-      items: 85,
-    },
-    {
-      id: 4,
-      name: "Home",
-      icon: "🏠",
-      items: 150,
-    },
-    {
-      id: 5,
-      name: "Sports",
-      icon: "⚽",
-      items: 95,
-    },
-    {
-      id: 6,
-      name: "Books",
-      icon: "📚",
-      items: 180,
-    },
-    {
-      id: 7,
-      name: "Shoes",
-      icon: "👟",
-      items: 110,
-    },
-    {
-      id: 8,
-      name: "Jewelry",
-      icon: "💎",
-      items: 75,
-    },
-  ];
-
-  const features = [
-    {
-      id: 1,
-      icon: "🚚",
-      title: "Fast Delivery",
-      description: "Get your orders delivered quickly and safely.",
-    },
-    {
-      id: 2,
-      icon: "🔒",
-      title: "Secure Payment",
-      description: "Your payments and personal information are protected.",
-    },
-    {
-      id: 3,
-      icon: "↩️",
-      title: "Easy Returns",
-      description: "Enjoy a simple and hassle-free return process.",
-    },
-    {
-      id: 4,
-      icon: "⭐",
-      title: "Quality Products",
-      description: "We offer carefully selected products you can trust.",
-    },
-  ];
+  const featuredProducts = [...products].sort((a, b) => b.rating - a.rating).slice(0, 4);
 
   return (
     <main className="home">
-
-      {/* Hero */}
       <Hero />
 
-      {/* Categories */}
       <section className="categories-section">
-
         <div className="section-container">
-
           <div className="section-heading">
-
-            <span>Explore</span>
-
-            <h2>
-              Shop By Category
-            </h2>
-
-            <p>
-              Find everything you need from our
-              wide range of categories.
-            </p>
-
+            <span>Browse by interest</span>
+            <h2>Shop by Category</h2>
+            <p>Explore our current collection and find something that fits your day.</p>
           </div>
-
           <div className="categories-grid">
-
-            {categories.map((category) => (
-              <CategoryCard
-                key={category.id}
-                category={category}
-              />
-            ))}
-
+            {categories.map((category) => <CategoryCard key={category.id} category={category} />)}
           </div>
-
         </div>
-
       </section>
 
-      {/* ends here       */}
-
-      {/* Featured Products */}
       <section className="featured-products-section">
-
         <div className="section-container">
-
-          <div className="section-heading">
-
-            <span>Our Collection</span>
-
-            <h2>
-              Featured Products
-            </h2>
-
-            <p>
-              Discover some of our most popular products
-              selected just for you.
-            </p>
-
+          <div className="section-heading section-heading-row">
+            <div>
+              <span>Picked for you</span>
+              <h2>Featured Products</h2>
+              <p>Customer favourites from the ShopEase collection.</p>
+            </div>
+            <Link to="/shop" className="text-link">View all products <span aria-hidden="true">→</span></Link>
           </div>
-
           <div className="products-grid">
-
-            {products.slice(0, 8).map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-              />
-            ))}
-
+            {featuredProducts.map((product) => <ProductCard key={product.id} product={product} />)}
           </div>
-
         </div>
-
       </section>
 
-      {/* Special Offer */}
       <section className="offer-section">
-
         <div className="offer-container">
-
           <div className="offer-content">
-
-            <span className="offer-tag">
-              🔥 Limited Time Offer
-            </span>
-
-            <h2>
-              Get Up To <span>50% OFF</span>
-            </h2>
-
-            <p>
-              Don't miss out on our biggest deals.
-              Grab your favorite products before
-              the offer ends.
-            </p>
-
-            <Link
-              to="/shop"
-              className="offer-button"
-            >
-              Shop Deals
-            </Link>
-
+            <span className="offer-tag">A little something for your day</span>
+            <h2>Good finds. <span>Better everyday.</span></h2>
+            <p>Browse useful everyday picks across tech, fashion, footwear, and home essentials.</p>
+            <Link to="/shop" className="offer-button">Explore the collection <span aria-hidden="true">→</span></Link>
           </div>
-
-          <div className="offer-visual">
-
-            <div className="offer-circle">
-              🛍️
-            </div>
-
-            <div className="offer-discount">
-              <strong>50%</strong>
-              <span>OFF</span>
-            </div>
-
+          <div className="offer-visual" aria-hidden="true">
+            <div className="offer-circle">🛍️</div>
+            <div className="offer-discount"><strong>{products.length}</strong><span>CURATED<br />FINDS</span></div>
           </div>
-
         </div>
-
       </section>
 
-      {/* Why Choose Us */}
       <section className="features-section">
-
         <div className="section-container">
-
           <div className="section-heading">
-
-            <span>Why Shop With Us</span>
-
-            <h2>
-              Why Choose ShopEase?
-            </h2>
-
-            <p>
-              We make online shopping simple, secure,
-              and enjoyable for everyone.
-            </p>
-
+            <span>The ShopEase promise</span>
+            <h2>A better way to shop</h2>
+            <p>Thoughtful details make browsing and buying feel simpler.</p>
           </div>
-
           <div className="features-grid">
-
             {features.map((feature) => (
-              <div
-                className="feature-card"
-                key={feature.id}
-              >
-
-                <div className="feature-icon">
-                  {feature.icon}
-                </div>
-
-                <h3>
-                  {feature.title}
-                </h3>
-
-                <p>
-                  {feature.description}
-                </p>
-
-              </div>
+              <article className="feature-card" key={feature.id}>
+                <div className="feature-icon" aria-hidden="true">{feature.icon}</div>
+                <h3>{feature.title}</h3>
+                <p>{feature.description}</p>
+              </article>
             ))}
-
           </div>
-
         </div>
-
       </section>
 
-      {/* Why Choose Us */}
-      <section className="features-section">
-
-        <div className="section-container">
-
-          <div className="section-heading">
-
-            <span>Why Shop With Us</span>
-
-            <h2>
-              Why Choose ShopEase?
-            </h2>
-
-            <p>
-              We make online shopping simple, secure,
-              and enjoyable for everyone.
-            </p>
-
-          </div>
-
-          <div className="features-grid">
-
-            {features.map((feature) => (
-              <div
-                className="feature-card"
-                key={feature.id}
-              >
-
-                <div className="feature-icon">
-                  {feature.icon}
-                </div>
-
-                <h3>
-                  {feature.title}
-                </h3>
-
-                <p>
-                  {feature.description}
-                </p>
-
-              </div>
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* Newsletter */}
       <Newsletter />
-
     </main>
   );
 }

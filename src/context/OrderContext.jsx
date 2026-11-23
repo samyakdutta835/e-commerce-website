@@ -1,99 +1,34 @@
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-} from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import { readStorage, writeStorage } from "../utils/storage";
 
-const OrderContext = createContext();
-
+const OrderContext = createContext(null);
 
 export function OrderProvider({ children }) {
-  // =========================
-  // ORDERS STATE
-  // =========================
-
   const [orders, setOrders] = useState(() => {
-    const savedOrders =
-      localStorage.getItem("orders");
-
-    return savedOrders
-      ? JSON.parse(savedOrders)
-      : [];
+    const saved = readStorage("orders", []);
+    return Array.isArray(saved) ? saved : [];
   });
 
-
-  // =========================
-  // SAVE ORDERS
-  // =========================
-
-  useEffect(() => {
-    localStorage.setItem(
-      "orders",
-      JSON.stringify(orders)
-    );
-  }, [orders]);
-
-
-  // =========================
-  // ADD ORDER
-  // =========================
+  useEffect(() => writeStorage("orders", orders), [orders]);
 
   const addOrder = (order) => {
     const newOrder = {
-      id: Date.now(),
-
+      id: `SE-${Date.now().toString().slice(-8)}`,
       ...order,
-
-      orderDate:
-        new Date().toLocaleDateString(
-          "en-IN"
-        ),
-
+      orderDate: new Date().toISOString(),
       status: "Processing",
     };
-
-
-    setOrders((currentOrders) => [
-      newOrder,
-      ...currentOrders,
-    ]);
-
-
-    // Used by OrderSuccess page
-    localStorage.setItem(
-      "latestOrder",
-      JSON.stringify(newOrder)
-    );
+    setOrders((current) => [newOrder, ...current]);
+    writeStorage("latestOrder", newOrder);
+    return newOrder;
   };
 
-
-  // =========================
-  // GET USER ORDERS
-  // =========================
-
-  const getUserOrders = (userEmail) => {
-    return orders.filter(
-      (order) =>
-        order.userId === userEmail
-    );
-  };
-
-
-  return (
-    <OrderContext.Provider
-      value={{
-        orders,
-        addOrder,
-        getUserOrders,
-      }}
-    >
-      {children}
-    </OrderContext.Provider>
-  );
+  const getUserOrders = (userEmail) => orders.filter((order) => order.userId === userEmail);
+  return <OrderContext.Provider value={{ orders, addOrder, getUserOrders }}>{children}</OrderContext.Provider>;
 }
 
-
 export function useOrders() {
-  return useContext(OrderContext);
+  const context = useContext(OrderContext);
+  if (!context) throw new Error("useOrders must be used inside OrderProvider.");
+  return context;
 }

@@ -1,112 +1,23 @@
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-} from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import { readStorage, writeStorage } from "../utils/storage";
 
-const WishlistContext = createContext();
-
+const WishlistContext = createContext(null);
 
 export function WishlistProvider({ children }) {
-  // =========================
-  // WISHLIST STATE
-  // =========================
+  const [wishlistItems, setWishlistItems] = useState(() => {
+    const saved = readStorage("wishlist", []);
+    return Array.isArray(saved) ? saved : [];
+  });
 
-  const [wishlistItems, setWishlistItems] =
-    useState(() => {
-      const savedWishlist =
-        localStorage.getItem("wishlist");
-
-      return savedWishlist
-        ? JSON.parse(savedWishlist)
-        : [];
-    });
-
-
-  // =========================
-  // SAVE WISHLIST
-  // =========================
-
-  useEffect(() => {
-    localStorage.setItem(
-      "wishlist",
-      JSON.stringify(wishlistItems)
-    );
-  }, [wishlistItems]);
-
-
-  // =========================
-  // ADD TO WISHLIST
-  // =========================
-
-  const addToWishlist = (product) => {
-    setWishlistItems((currentItems) => {
-      const alreadyExists =
-        currentItems.some(
-          (item) => item.id === product.id
-        );
-
-      if (alreadyExists) {
-        return currentItems;
-      }
-
-      return [
-        ...currentItems,
-        product,
-      ];
-    });
-  };
-
-
-  // =========================
-  // REMOVE FROM WISHLIST
-  // =========================
-
-  const removeFromWishlist = (productId) => {
-    setWishlistItems((currentItems) =>
-      currentItems.filter(
-        (item) => item.id !== productId
-      )
-    );
-  };
-
-
-  // =========================
-  // CHECK WISHLIST
-  // =========================
-
-  const isInWishlist = (productId) => {
-    return wishlistItems.some(
-      (item) => item.id === productId
-    );
-  };
-
-
-  // =========================
-  // WISHLIST COUNT
-  // =========================
-
-  const wishlistCount =
-    wishlistItems.length;
-
-
-  return (
-    <WishlistContext.Provider
-      value={{
-        wishlistItems,
-        wishlistCount,
-        addToWishlist,
-        removeFromWishlist,
-        isInWishlist,
-      }}
-    >
-      {children}
-    </WishlistContext.Provider>
-  );
+  useEffect(() => writeStorage("wishlist", wishlistItems), [wishlistItems]);
+  const addToWishlist = (product) => setWishlistItems((items) => items.some((item) => item.id === product.id) ? items : [...items, product]);
+  const removeFromWishlist = (productId) => setWishlistItems((items) => items.filter((item) => item.id !== productId));
+  const isInWishlist = (productId) => wishlistItems.some((item) => item.id === productId);
+  return <WishlistContext.Provider value={{ wishlistItems, wishlistCount: wishlistItems.length, addToWishlist, removeFromWishlist, isInWishlist }}>{children}</WishlistContext.Provider>;
 }
 
-
 export function useWishlist() {
-  return useContext(WishlistContext);
+  const context = useContext(WishlistContext);
+  if (!context) throw new Error("useWishlist must be used inside WishlistProvider.");
+  return context;
 }

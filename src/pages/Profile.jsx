@@ -16,6 +16,7 @@ import toast from "react-hot-toast";
 
 import { useAuth } from "../context/AuthContext";
 import { useOrders } from "../context/OrderContext";
+import { formatCurrency } from "../utils/storage";
 
 import "./Profile.css";
 
@@ -292,7 +293,7 @@ function Profile() {
                       </span>
 
                       <strong>
-                        {order.orderDate}
+                        {Number.isNaN(new Date(order.orderDate).getTime()) ? order.orderDate : new Date(order.orderDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
                       </strong>
 
                     </div>
@@ -327,6 +328,7 @@ function Profile() {
                         <img
                           src={item.image}
                           alt={item.name}
+                          onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/product-placeholder.svg"; }}
                         />
 
 
@@ -345,13 +347,7 @@ function Profile() {
 
                         <strong>
 
-                          ₹
-                          {(
-                            item.price *
-                            item.quantity
-                          ).toLocaleString(
-                            "en-IN"
-                          )}
+                          {formatCurrency(item.price * item.quantity)}
 
                         </strong>
 
@@ -372,10 +368,7 @@ function Profile() {
 
                     <strong>
 
-                      ₹
-                      {order.total.toLocaleString(
-                        "en-IN"
-                      )}
+                      {formatCurrency(order.total)}
 
                     </strong>
 

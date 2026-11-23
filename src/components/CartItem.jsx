@@ -1,101 +1,33 @@
-import {
-  FaMinus,
-  FaPlus,
-  FaTrash,
-} from "react-icons/fa";
-
+import { Link } from "react-router-dom";
+import { FaMinus, FaPlus, FaTrash } from "react-icons/fa";
+import toast from "react-hot-toast";
 import { useCart } from "../context/CartContext";
-
+import { formatCurrency } from "../utils/storage";
 import "./CartItem.css";
 
 function CartItem({ item }) {
-  const {
-    increaseQuantity,
-    decreaseQuantity,
-    removeFromCart,
-  } = useCart();
-
-  const itemTotal = item.price * item.quantity;
+  const { increaseQuantity, decreaseQuantity, removeFromCart } = useCart();
+  const handleRemove = () => {
+    removeFromCart(item.id);
+    toast.success(`${item.name} removed from your cart.`);
+  };
 
   return (
-    <div className="cart-item">
-
-      {/* Product Image */}
-      <div className="cart-item-image">
-        <img
-          src={item.image}
-          alt={item.name}
-        />
-      </div>
-
-
-      {/* Product Information */}
+    <article className="cart-item">
+      <Link to={`/product/${item.id}`} className="cart-item-image"><img src={item.image} alt={item.name} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/product-placeholder.svg"; }} /></Link>
       <div className="cart-item-info">
-
-        <span className="cart-item-category">
-          {item.category}
-        </span>
-
-        <h3>
-          {item.name}
-        </h3>
-
-        <span className="cart-item-price">
-          ₹{item.price.toLocaleString("en-IN")}
-        </span>
-
+        <span className="cart-item-category">{item.category}</span>
+        <Link to={`/product/${item.id}`} className="cart-item-name">{item.name}</Link>
+        <span className="cart-item-price">{formatCurrency(item.price)} each</span>
+        <button type="button" className="cart-item-remove" onClick={handleRemove}><FaTrash /> Remove</button>
       </div>
-
-
-      {/* Quantity */}
-      <div className="cart-item-quantity">
-
-        <button
-          type="button"
-          onClick={() =>
-            decreaseQuantity(item.id)
-          }
-          aria-label="Decrease quantity"
-        >
-          <FaMinus />
-        </button>
-
-        <span>
-          {item.quantity}
-        </span>
-
-        <button
-          type="button"
-          onClick={() =>
-            increaseQuantity(item.id)
-          }
-          aria-label="Increase quantity"
-        >
-          <FaPlus />
-        </button>
-
+      <div className="cart-item-quantity" aria-label={`Quantity ${item.quantity}`}>
+        <button type="button" onClick={() => decreaseQuantity(item.id)} disabled={item.quantity <= 1} aria-label={`Decrease ${item.name} quantity`}><FaMinus /></button>
+        <span>{item.quantity}</span>
+        <button type="button" onClick={() => increaseQuantity(item.id)} disabled={item.quantity >= (Number(item.stock) || 99)} aria-label={`Increase ${item.name} quantity`}><FaPlus /></button>
       </div>
-
-
-      {/* Total */}
-      <div className="cart-item-total">
-        ₹{itemTotal.toLocaleString("en-IN")}
-      </div>
-
-
-      {/* Remove */}
-      <button
-        type="button"
-        className="cart-item-remove"
-        onClick={() =>
-          removeFromCart(item.id)
-        }
-        aria-label="Remove item"
-      >
-        <FaTrash />
-      </button>
-
-    </div>
+      <strong className="cart-item-total">{formatCurrency(item.price * item.quantity)}</strong>
+    </article>
   );
 }
 

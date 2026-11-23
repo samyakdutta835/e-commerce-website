@@ -3,6 +3,7 @@ import { useState } from "react";
 import {
   Link,
   useNavigate,
+  useLocation,
 } from "react-router-dom";
 
 import {
@@ -20,6 +21,7 @@ import "./Login.css";
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { login } = useAuth();
 
@@ -39,7 +41,7 @@ function Login() {
   // SUBMIT
   // =========================
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
 
@@ -52,10 +54,7 @@ function Login() {
     }
 
 
-    const result = login(
-      email,
-      password
-    );
+    const result = await login(email.trim(), password);
 
 
     if (result.success) {
@@ -63,7 +62,7 @@ function Login() {
         "Login successful!"
       );
 
-      navigate("/");
+      navigate(location.state?.from || "/", { replace: true });
     } else {
       toast.error(
         result.message
@@ -119,6 +118,8 @@ function Login() {
                   type="email"
                   placeholder="Enter your email"
                   value={email}
+                  autoComplete="email"
+                  required
                   onChange={(event) =>
                     setEmail(
                       event.target.value
@@ -148,6 +149,8 @@ function Login() {
                   type="password"
                   placeholder="Enter your password"
                   value={password}
+                  autoComplete="current-password"
+                  required
                   onChange={(event) =>
                     setPassword(
                       event.target.value
@@ -184,7 +187,7 @@ function Login() {
               Don't have an account?
             </p>
 
-            <Link to="/register">
+            <Link to="/register" state={location.state}>
               Create an Account
             </Link>
 

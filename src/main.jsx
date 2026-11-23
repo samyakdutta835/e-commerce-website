@@ -11,6 +11,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { OrderProvider } from "./context/OrderContext";
 
 import "./index.css";
+import "./polish.css";
 
 
 createRoot(

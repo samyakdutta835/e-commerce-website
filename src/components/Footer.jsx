@@ -1,133 +1,40 @@
 import { Link } from "react-router-dom";
-import {
-  FaInstagram,
-  FaFacebookF,
-  FaTwitter,
-  FaGithub,
-} from "react-icons/fa";
-
-import "./Footer.css";
+import { FaInstagram, FaFacebookF, FaTwitter } from "react-icons/fa";
+import "./footer.css";
 
 function Footer() {
   return (
     <footer className="footer">
-
       <div className="footer-container">
-
-        {/* Brand Section */}
         <div className="footer-brand">
-
-          <Link to="/" className="footer-logo">
-            ShopEase
-          </Link>
-
-          <p>
-            Your trusted destination for quality products,
-            great deals, and a seamless shopping experience.
-          </p>
-
-          <div className="footer-socials">
-
-            <a
-              href="#"
-              aria-label="Instagram"
-            >
-              <FaInstagram />
-            </a>
-
-            <a
-              href="#"
-              aria-label="Facebook"
-            >
-              <FaFacebookF />
-            </a>
-
-            <a
-              href="#"
-              aria-label="Twitter"
-            >
-              <FaTwitter />
-            </a>
-
-            <a
-              href="#"
-              aria-label="GitHub"
-            >
-              <FaGithub />
-            </a>
-
+          <Link to="/" className="footer-logo">Shop<span>Ease</span></Link>
+          <p>A thoughtful demo storefront for discovering everyday favourites across tech, fashion, footwear, and home.</p>
+          <div className="footer-socials" aria-hidden="true">
+            <span><FaInstagram /></span>
+            <span><FaFacebookF /></span>
+            <span><FaTwitter /></span>
           </div>
-
         </div>
-
-        {/* Quick Links */}
         <div className="footer-column">
-
-          <h3>Quick Links</h3>
-
+          <h3>Explore</h3>
           <Link to="/">Home</Link>
-          <Link to="/shop">Shop</Link>
-          <Link to="/about">About</Link>
-          <Link to="/contact">Contact</Link>
-
+          <Link to="/shop">Shop all</Link>
+          <Link to="/wishlist">Wishlist</Link>
+          <Link to="/cart">Shopping cart</Link>
         </div>
-
-        {/* Customer Service */}
         <div className="footer-column">
-
-          <h3>Customer Service</h3>
-
-          <Link to="/contact">Contact Us</Link>
-          <a href="#">FAQ</a>
-          <a href="#">Shipping</a>
-          <a href="#">Returns</a>
-
+          <h3>Your account</h3>
+          <Link to="/profile">My profile & orders</Link>
+          <Link to="/login">Sign in</Link>
+          <Link to="/register">Create account</Link>
+          <Link to="/checkout">Checkout</Link>
         </div>
-
-        {/* Newsletter */}
-        <div className="footer-column footer-newsletter">
-
-          <h3>Stay Updated</h3>
-
-          <p>
-            Subscribe to our newsletter and receive
-            the latest offers and updates.
-          </p>
-
-          <div className="newsletter-form">
-
-            <input
-              type="email"
-              placeholder="Your email"
-            />
-
-            <button type="button">
-              Subscribe
-            </button>
-
-          </div>
-
+        <div className="footer-column footer-note">
+          <h3>Demo store</h3>
+          <p>This project currently uses browser storage and sample products. Connect a backend and payment provider before accepting real orders.</p>
         </div>
-
       </div>
-
-      {/* Bottom Footer */}
-      <div className="footer-bottom">
-
-        <p>
-          © 2026 ShopEase. All Rights Reserved.
-        </p>
-
-        <div className="footer-bottom-links">
-
-          <a href="#">Privacy Policy</a>
-
-          <a href="#">Terms & Conditions</a>
-
-        </div>
-
-      </div>
-
+      <div className="footer-bottom"><p>© {new Date().getFullYear()} ShopEase. Frontend demonstration project.</p><p>Made for a smoother shopping experience.</p></div>
     </footer>
   );
 }

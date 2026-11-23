@@ -7,11 +7,11 @@ const products = [
     oldPrice: 3999,
     rating: 4.5,
     reviews: 124,
-    image:
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85",
     badge: "Best Seller",
+    stock: 18,
+    description: "Enjoy immersive everyday listening with comfortable ear cushions, balanced sound, and a clean wireless design. A versatile choice for music, calls, and travel.",
   },
-
   {
     id: 2,
     name: "Smart Watch",
@@ -20,11 +20,11 @@ const products = [
     oldPrice: 5999,
     rating: 4.4,
     reviews: 98,
-    image:
-      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85",
     badge: "Popular",
+    stock: 24,
+    description: "Keep your day organised with a modern smartwatch design. Its versatile look makes it a practical companion for daily routines and casual outfits.",
   },
-
   {
     id: 3,
     name: "Running Shoes",
@@ -33,11 +33,11 @@ const products = [
     oldPrice: 3499,
     rating: 4.6,
     reviews: 156,
-    image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85",
     badge: "Sale",
+    stock: 32,
+    description: "Move comfortably with a lightweight everyday running shoe. The sporty silhouette works for workouts, walks, and relaxed weekend looks.",
   },
-
   {
     id: 4,
     name: "Premium Backpack",
@@ -46,11 +46,11 @@ const products = [
     oldPrice: 2499,
     rating: 4.3,
     reviews: 76,
-    image:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85",
     badge: "New",
+    stock: 15,
+    description: "Carry your essentials in a practical backpack with a clean, versatile profile. Ideal for commuting, study, and everyday use.",
   },
-
   {
     id: 5,
     name: "Classic Sunglasses",
@@ -59,11 +59,11 @@ const products = [
     oldPrice: 1999,
     rating: 4.2,
     reviews: 64,
-    image:
-      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=85",
     badge: "Trending",
+    stock: 28,
+    description: "A classic pair of sunglasses that adds an effortless finishing touch to everyday outfits. Lightweight styling makes them easy to wear.",
   },
-
   {
     id: 6,
     name: "Modern Camera",
@@ -72,11 +72,11 @@ const products = [
     oldPrice: 64999,
     rating: 4.8,
     reviews: 89,
-    image:
-      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=85",
     badge: "Premium",
+    stock: 7,
+    description: "Capture memorable moments with a versatile camera built for creative everyday photography. A premium pick for enthusiasts and budding creators.",
   },
-
   {
     id: 7,
     name: "Minimal Desk Lamp",
@@ -85,11 +85,11 @@ const products = [
     oldPrice: 1499,
     rating: 4.4,
     reviews: 51,
-    image:
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=85",
     badge: "Sale",
+    stock: 26,
+    description: "Bring a warm, modern touch to your workspace with a minimal desk lamp. Its simple design fits neatly into home offices and bedside spaces.",
   },
-
   {
     id: 8,
     name: "Mechanical Keyboard",
@@ -98,9 +98,10 @@ const products = [
     oldPrice: 4499,
     rating: 4.7,
     reviews: 112,
-    image:
-      "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=85",
     badge: "Featured",
+    stock: 20,
+    description: "Upgrade your desk setup with a mechanical keyboard designed for a satisfying typing feel. A functional addition to work and gaming spaces.",
   },
 ];
 

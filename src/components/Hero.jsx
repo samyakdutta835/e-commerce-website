@@ -1,75 +1,28 @@
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
-
+import products from "../data/products";
 import "./Hero.css";
 
 function Hero() {
   return (
     <section className="hero">
-
       <div className="hero-container">
-
-        {/* Hero Content */}
         <div className="hero-content">
-
-          <span className="hero-tag">
-            ✨ New Collection
-          </span>
-
-          <h1>
-            Discover Products
-            <span> You'll Love.</span>
-          </h1>
-
-          <p>
-            Explore our latest collection of quality products,
-            amazing deals, and everything you need in one place.
-          </p>
-
+          <span className="hero-tag">A fresh way to discover</span>
+          <h1>Find the things <span>you’ll love.</span></h1>
+          <p>Explore considered picks for your everyday life, from useful tech to effortless style and home essentials.</p>
           <div className="hero-buttons">
-
-            <Link to="/shop" className="hero-primary-button">
-              Shop Now
-              <FaArrowRight />
-            </Link>
-
-            <Link to="/shop" className="hero-secondary-button">
-              Explore Deals
-            </Link>
-
+            <Link to="/shop" className="hero-primary-button">Shop the collection <FaArrowRight /></Link>
+            <Link to="/shop" className="hero-secondary-button">Explore products</Link>
           </div>
-
+          <div className="hero-trust-line"><span>✓ Curated everyday picks</span><span>✓ Simple demo checkout</span></div>
         </div>
-
-        {/* Hero Image */}
         <div className="hero-image-container">
-
-          <div className="hero-image-background"></div>
-
-          <img
-            src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=800&q=80"
-            alt="E-commerce shopping"
-            className="hero-image"
-          />
-
-          {/* Floating Card */}
-          <div className="hero-floating-card">
-
-            <div className="hero-floating-icon">
-              🛍️
-            </div>
-
-            <div>
-              <strong>500+</strong>
-              <span>Products Available</span>
-            </div>
-
-          </div>
-
+          <div className="hero-image-background" />
+          <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1000&q=85" alt="A curated selection of shopping products" className="hero-image" fetchPriority="high" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/product-placeholder.svg"; }} />
+          <div className="hero-floating-card"><div className="hero-floating-icon">✦</div><div><strong>{products.length} picks</strong><span>Ready to explore</span></div></div>
         </div>
-
       </div>
-
     </section>
   );
 }

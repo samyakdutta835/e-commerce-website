@@ -1,433 +1,119 @@
 import { useState } from "react";
-
-import {
-  Link,
-  useParams,
-} from "react-router-dom";
-
-import {
-  FaHeart,
-  FaShoppingCart,
-  FaStar,
-  FaMinus,
-  FaPlus,
-  FaArrowLeft,
-} from "react-icons/fa";
-
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { FaHeart, FaShoppingCart, FaStar, FaMinus, FaPlus, FaArrowLeft, FaTruck, FaUndo } from "react-icons/fa";
 import toast from "react-hot-toast";
-
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
-
 import products from "../data/products";
-
-import "./Product.css";
-
+import { formatCurrency } from "../utils/storage";
+import "./product.css";
 
 function Product() {
   const { id } = useParams();
-
+  const navigate = useNavigate();
   const { addToCart } = useCart();
-
-  const {
-    addToWishlist,
-    removeFromWishlist,
-    isInWishlist,
-  } = useWishlist();
-
+  const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const [quantity, setQuantity] = useState(1);
-
-
-  // =========================
-  // FIND PRODUCT
-  // =========================
-
-  const product = products.find(
-    (item) => item.id === Number(id)
-  );
-
-
-  // =========================
-  // PRODUCT NOT FOUND
-  // =========================
+  const product = products.find((item) => item.id === Number(id));
 
   if (!product) {
     return (
       <main className="product-not-found">
-
-        <div>
-
-          <h1>
-            Product Not Found
-          </h1>
-
-          <p>
-            Sorry, we couldn't find the product
-            you're looking for.
-          </p>
-
-          <Link to="/shop">
-            Back to Shop
-          </Link>
-
-        </div>
-
+        <div><h1>Product not found</h1><p>We couldn’t find the item you’re looking for.</p><Link to="/shop">Back to shop</Link></div>
       </main>
     );
   }
 
-
-  // =========================
-  // DISCOUNT
-  // =========================
-
-  const discount =
-    product.oldPrice
-      ? Math.round(
-        (
-          (product.oldPrice - product.price) /
-          product.oldPrice
-        ) * 100
-      )
-      : 0;
-
-
-  // =========================
-  // QUANTITY
-  // =========================
-
-  const increaseQuantity = () => {
-    setQuantity((currentQuantity) =>
-      currentQuantity + 1
-    );
-  };
-
-
-  const decreaseQuantity = () => {
-    setQuantity((currentQuantity) =>
-      currentQuantity > 1
-        ? currentQuantity - 1
-        : 1
-    );
-  };
-
-
-  // =========================
-  // ADD TO CART
-  // =========================
+  const saved = isInWishlist(product.id);
+  const stock = Number(product.stock) || 0;
+  const discount = product.oldPrice > product.price ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100) : 0;
+  const setSafeQuantity = (value) => setQuantity(Math.min(stock || 1, Math.max(1, value)));
 
   const handleAddToCart = () => {
     addToCart(product, quantity);
-
-    toast.success(
-      `${product.name} added to cart!`
-    );
+    toast.success(`${product.name} added to your cart.`);
   };
 
-
-  // =========================
-  // WISHLIST
-  // =========================
+  const handleBuyNow = () => {
+    if (stock < 1) return;
+    addToCart(product, quantity);
+    navigate("/checkout");
+  };
 
   const handleWishlist = () => {
-    if (isInWishlist(product.id)) {
+    if (saved) {
       removeFromWishlist(product.id);
-
-      toast.success(
-        `${product.name} removed from wishlist`
-      );
+      toast.success("Removed from your wishlist.");
     } else {
       addToWishlist(product);
-
-      toast.success(
-        `${product.name} added to wishlist!`
-      );
+      toast.success("Added to your wishlist.");
     }
   };
 
-
   return (
     <main className="product-page">
-
       <div className="product-container">
-
-        {/* BACK BUTTON */}
-
-        <Link
-          to="/shop"
-          className="product-back-button"
-        >
-          <FaArrowLeft />
-          Back to Shop
-        </Link>
-
+        <Link to="/shop" className="product-back-button"><FaArrowLeft /> Back to shop</Link>
       </div>
-
-
-      {/* PRODUCT DETAILS */}
-
       <section className="product-details-section">
-
         <div className="product-container">
-
           <div className="product-details">
-
-
-            {/* PRODUCT IMAGE */}
-
             <div className="product-details-image">
-
-              {product.badge && (
-                <span className="product-details-badge">
-                  {product.badge}
-                </span>
-              )}
-
-              <img
-                src={product.image}
-                alt={product.name}
-              />
-
+              {product.badge && <span className="product-details-badge">{product.badge}</span>}
+              {discount > 0 && <span className="product-discount-pill">-{discount}%</span>}
+              <img src={product.image} alt={product.name} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/product-placeholder.svg"; }} />
             </div>
-
-
-            {/* PRODUCT INFORMATION */}
 
             <div className="product-details-info">
-
-              <span className="product-details-category">
-                {product.category}
-              </span>
-
-
-              <h1>
-                {product.name}
-              </h1>
-
-
-              {/* RATING */}
-
-              <div className="product-details-rating">
-
-                <div className="details-stars">
-
-                  <FaStar />
-                  <FaStar />
-                  <FaStar />
-                  <FaStar />
-                  <FaStar />
-
+              <span className="product-details-category">{product.category}</span>
+              <h1>{product.name}</h1>
+              <div className="product-details-rating" aria-label={`${product.rating} out of 5 stars`}>
+                <div className="details-stars" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((star) => <FaStar key={star} style={{ opacity: Math.max(0.18, Math.min(1, product.rating - star)) }} />)}
                 </div>
-
-                <span>
-                  {product.rating}
-                </span>
-
-                <span className="details-reviews">
-                  ({product.reviews} Reviews)
-                </span>
-
+                <span>{Number(product.rating).toFixed(1)}</span>
+                <span className="details-reviews">({product.reviews} reviews)</span>
               </div>
-
-
-              {/* PRICE */}
 
               <div className="product-details-price">
-
-                <span className="details-current-price">
-                  ₹{product.price.toLocaleString("en-IN")}
-                </span>
-
-
-                {product.oldPrice && (
-
-                  <span className="details-old-price">
-
-                    ₹
-                    {product.oldPrice.toLocaleString(
-                      "en-IN"
-                    )}
-
-                  </span>
-
-                )}
-
-
-                {product.oldPrice && (
-
-                  <span className="details-discount">
-
-                    {discount}% OFF
-
-                  </span>
-
-                )}
-
+                <span className="details-current-price">{formatCurrency(product.price)}</span>
+                {product.oldPrice > product.price && <span className="details-old-price">{formatCurrency(product.oldPrice)}</span>}
+                {discount > 0 && <span className="details-discount">{discount}% off</span>}
               </div>
 
-
-              {/* DESCRIPTION */}
-
-              <p className="product-description">
-
-                Experience premium quality with the{" "}
-
-                {product.name}.
-
-                Designed for comfort, reliability,
-                and everyday use, this product is a
-                great addition to your collection.
-
-              </p>
-
-
-              <div className="product-divider"></div>
-
-
-              {/* QUANTITY */}
+              <p className="product-description">{product.description || `Explore the ${product.name}, a useful addition to your everyday essentials.`}</p>
+              <div className="product-divider" />
 
               <div className="quantity-section">
-
-                <span>
-                  Quantity:
-                </span>
-
-
+                <span>Quantity</span>
                 <div className="quantity-control">
-
-                  <button
-                    type="button"
-                    onClick={decreaseQuantity}
-                    aria-label="Decrease quantity"
-                  >
-                    <FaMinus />
-                  </button>
-
-
-                  <span>
-                    {quantity}
-                  </span>
-
-
-                  <button
-                    type="button"
-                    onClick={increaseQuantity}
-                    aria-label="Increase quantity"
-                  >
-                    <FaPlus />
-                  </button>
-
+                  <button type="button" onClick={() => setSafeQuantity(quantity - 1)} disabled={quantity <= 1} aria-label="Decrease quantity"><FaMinus /></button>
+                  <span aria-live="polite">{quantity}</span>
+                  <button type="button" onClick={() => setSafeQuantity(quantity + 1)} disabled={quantity >= stock} aria-label="Increase quantity"><FaPlus /></button>
                 </div>
-
+                <span className="product-stock-note">{stock > 0 ? `${stock} available` : "Out of stock"}</span>
               </div>
-
-
-              {/* ACTION BUTTONS */}
 
               <div className="product-actions">
-
-                <button
-                  type="button"
-                  className="product-add-cart"
-                  onClick={handleAddToCart}
-                >
-
-                  <FaShoppingCart />
-
-                  Add to Cart
-
-                </button>
-
-
-                <button
-                  type="button"
-                  className={
-                    isInWishlist(product.id)
-                      ? "product-wishlist-button active"
-                      : "product-wishlist-button"
-                  }
-                  onClick={handleWishlist}
-                  aria-label="Wishlist"
-                >
-
-                  <FaHeart />
-
-                </button>
-
+                <button type="button" className="product-add-cart" onClick={handleAddToCart} disabled={stock < 1}><FaShoppingCart /> Add to cart</button>
+                <button type="button" className={`product-wishlist-button${saved ? " active" : ""}`} onClick={handleWishlist} aria-label={saved ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={saved}><FaHeart /></button>
               </div>
-
-
-              {/* BUY NOW */}
-
-              <button
-                type="button"
-                className="buy-now-button"
-                onClick={() => {
-                  addToCart(product, quantity);
-
-                  toast.success(
-                    "Product added to cart!"
-                  );
-                }}
-              >
-
-                Buy Now
-
-              </button>
-
-
-              {/* EXTRA INFO */}
+              <button type="button" className="buy-now-button" onClick={handleBuyNow} disabled={stock < 1}>Buy now</button>
 
               <div className="product-extra-info">
-
-                <div>
-
-                  <strong>
-                    Category:
-                  </strong>
-
-                  <span>
-                    {product.category}
-                  </span>
-
-                </div>
-
-
-                <div>
-
-                  <strong>
-                    Availability:
-                  </strong>
-
-                  <span className="in-stock">
-                    In Stock
-                  </span>
-
-                </div>
-
-
-                <div>
-
-                  <strong>
-                    Delivery:
-                  </strong>
-
-                  <span>
-                    Fast & Secure Delivery
-                  </span>
-
-                </div>
-
+                <div><FaTruck /><span>Delivery details shown during checkout</span></div>
+                <div><FaUndo /><span>Demo storefront — return policies need a backend workflow</span></div>
+                <div><FaStar /><span>Rated {Number(product.rating).toFixed(1)} by {product.reviews} customers</span></div>
               </div>
-
             </div>
-
           </div>
-
         </div>
-
       </section>
 
+      <section className="product-description-panel product-container">
+        <h2>About this product</h2>
+        <p>{product.description || `Explore the ${product.name}, available in the ${product.category} collection.`}</p>
+      </section>
     </main>
   );
 }
