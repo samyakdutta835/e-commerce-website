@@ -51,3 +51,15 @@ src/
   pages/        Route-level screens
   utils/        Browser storage and currency helpers
 ```
+
+## Contributing
+
+Contributions to ShopEase are welcome!
+
+1. Fork the repository or create a feature branch.
+2. Make your changes and test them locally.
+3. Run `npm run lint` and `npm run build`.
+4. Commit your changes with a descriptive commit message.
+5. Push your branch and open a Pull Request against `main`.
+
+Please include a clear description of your changes in every Pull Request.
