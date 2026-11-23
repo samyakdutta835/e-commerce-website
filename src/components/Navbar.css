@@ -1,0 +1,604 @@
+.navbar {
+  width: 100%;
+  height: 75px;
+
+  background-color: #ffffff;
+
+  border-bottom: 1px solid #eeeeee;
+
+  position: sticky;
+  top: 0;
+
+  z-index: 1000;
+}
+
+.navbar-container {
+  width: 90%;
+  max-width: 1200px;
+  height: 100%;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.navbar-logo {
+  flex-shrink: 0;
+
+  font-size: 26px;
+  font-weight: 700;
+
+  color: #6c63ff;
+
+  text-decoration: none;
+}
+
+/* =========================
+   NAVIGATION LINKS
+========================= */
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+
+  gap: 28px;
+
+  flex-shrink: 0;
+}
+
+.navbar-link {
+  position: relative;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  color: #333333;
+
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.navbar-link:hover {
+  color: #6c63ff;
+}
+
+.navbar-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -7px;
+
+  width: 0;
+  height: 2px;
+
+  background-color: #6c63ff;
+
+  transition: width 0.3s ease;
+}
+
+.navbar-link:hover::after {
+  width: 100%;
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+
+.navbar-search {
+  flex: 1;
+
+  max-width: 400px;
+
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+
+  background-color: #f5f5f5;
+
+  border: 1px solid #eeeeee;
+
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  margin-left: auto;
+}
+
+.navbar-search input {
+  flex: 1;
+
+  height: 100%;
+
+  padding: 0 15px;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  color: #333333;
+}
+
+.navbar-search input::placeholder {
+  color: #999999;
+}
+
+.navbar-search button {
+  width: 45px;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  background-color: #6c63ff;
+
+  color: #ffffff;
+
+  font-size: 18px;
+
+  transition: background-color 0.3s ease;
+}
+
+.navbar-search button:hover {
+  background-color: #574fd6;
+}
+
+/* =========================
+   RIGHT ACTIONS
+========================= */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+
+  flex-shrink: 0;
+}
+
+/* =========================
+   ICON WRAPPER
+========================= */
+
+.navbar-icon-wrapper {
+  position: relative;
+
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #333333;
+
+  text-decoration: none;
+}
+
+.navbar-icon {
+  font-size: 19px;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.navbar-icon-wrapper:hover .navbar-icon {
+  color: #6c63ff;
+
+  transform: translateY(-2px);
+}
+
+/* =========================
+   BADGE
+========================= */
+
+.navbar-badge {
+  position: absolute;
+
+  top: -4px;
+  right: -5px;
+
+  min-width: 17px;
+  height: 17px;
+
+  padding: 0 4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #ff6b6b;
+
+  color: #ffffff;
+
+  border-radius: 50%;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+.login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 10px 17px;
+
+  background-color: #6c63ff;
+
+  color: #ffffff;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.login-button:hover {
+  background-color: #574fd6;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   MOBILE MENU BUTTON
+========================= */
+
+.mobile-menu-button {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  background: transparent;
+  color: #333333;
+
+  font-size: 21px;
+
+  border: none;
+}
+
+.mobile-menu-button:hover {
+  color: #6c63ff;
+}
+
+
+/* =========================
+   MOBILE CART
+========================= */
+
+.mobile-cart {
+  display: none;
+
+  position: relative;
+
+  width: 35px;
+  height: 35px;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #333333;
+
+  font-size: 19px;
+
+  text-decoration: none;
+}
+
+.mobile-cart-badge {
+  position: absolute;
+
+  top: -2px;
+  right: -2px;
+
+  min-width: 16px;
+  height: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 3px;
+
+  background-color: #ff6b6b;
+  color: #ffffff;
+
+  border-radius: 50%;
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+.mobile-menu {
+  display: none;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1000px) {
+
+  .navbar-container {
+    width: 94%;
+    gap: 20px;
+  }
+
+  .navbar-links {
+    gap: 20px;
+  }
+
+  .navbar-search {
+    max-width: 300px;
+  }
+
+  .navbar-actions {
+    gap: 14px;
+  }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    height: 65px;
+  }
+
+  .navbar-container {
+    width: 92%;
+
+    justify-content: space-between;
+
+    gap: 10px;
+  }
+
+  /* Show hamburger */
+
+  .mobile-menu-button {
+    display: flex;
+  }
+
+  /* Logo */
+
+  .navbar-logo {
+    font-size: 22px;
+
+    margin-right: auto;
+  }
+
+  /* Hide desktop links */
+
+  .navbar-links {
+    display: none;
+  }
+
+  /* Hide desktop search */
+
+  .navbar-search {
+    display: none;
+  }
+
+  /* Hide desktop actions */
+
+  .navbar-actions {
+    display: none;
+  }
+
+  /* Show mobile cart */
+
+  .mobile-cart {
+    display: flex;
+  }
+
+  /* Mobile menu */
+
+  .mobile-menu {
+    position: absolute;
+
+    top: 65px;
+    left: 0;
+
+    width: 100%;
+
+    background-color: #ffffff;
+
+    border-top: 1px solid #eeeeee;
+    border-bottom: 1px solid #eeeeee;
+
+    padding: 10px 0;
+
+    display: flex;
+    flex-direction: column;
+
+    transform: translateY(-20px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Open menu */
+
+  .mobile-menu-open {
+    transform: translateY(0);
+
+    opacity: 1;
+
+    visibility: visible;
+  }
+
+  /* Menu links */
+
+  .mobile-menu a {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 6%;
+
+    color: #333333;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .mobile-menu a:hover {
+    background-color: #f5f5f5;
+
+    color: #6c63ff;
+  }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 400px) {
+
+  .navbar-logo {
+    font-size: 20px;
+  }
+
+  .mobile-menu-button {
+    width: 35px;
+    height: 35px;
+
+    font-size: 19px;
+  }
+
+  .mobile-cart {
+    font-size: 18px;
+  }
+
+}
+
+/* =========================
+   LOGOUT BUTTON
+========================= */
+
+.logout-button {
+  height: 38px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 0 13px;
+
+  background-color: transparent;
+
+  color: #e63946;
+
+  border: 1px solid #e63946;
+
+  border-radius: 6px;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.logout-button:hover {
+  background-color: #e63946;
+
+  color: #ffffff;
+}
+
+.mobile-menu button {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 14px 20px;
+
+  background: transparent;
+
+  color: #e63946;
+
+  border: none;
+
+  border-top: 1px solid #eeeeee;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  text-align: left;
+
+  cursor: pointer;
+}

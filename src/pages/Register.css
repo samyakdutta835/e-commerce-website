@@ -1,0 +1,150 @@
+.register-page {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px 20px;
+
+  background: #f8f9fc;
+}
+
+.register-page .auth-container {
+  width: 100%;
+  max-width: 520px;
+}
+
+.register-page .auth-card {
+  background: white;
+  padding: 40px;
+  border-radius: 18px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.register-page .auth-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.register-page .auth-header h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.register-page .auth-header p {
+  color: #777;
+}
+
+.register-page .auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.register-page .auth-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.register-page .auth-input-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.register-page .auth-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.register-page .auth-input-wrapper svg {
+  position: absolute;
+  left: 15px;
+  color: #888;
+}
+
+.register-page .auth-input-wrapper input {
+  width: 100%;
+
+  padding:
+    14px 15px 14px 45px;
+
+  border: 1px solid #ddd;
+  border-radius: 10px;
+
+  outline: none;
+
+  font-size: 15px;
+
+  transition: 0.3s;
+}
+
+.register-page .auth-input-wrapper input:focus {
+  border-color: #6c63ff;
+
+  box-shadow:
+    0 0 0 3px rgba(108, 99, 255, 0.1);
+}
+
+.register-page .auth-submit-button {
+  margin-top: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: #6c63ff;
+  color: white;
+
+  border: none;
+  border-radius: 10px;
+
+  padding: 14px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.register-page .auth-submit-button:hover {
+  background: #574ee5;
+}
+
+.register-page .auth-footer {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.register-page .auth-footer p {
+  color: #777;
+  margin-bottom: 8px;
+}
+
+.register-page .auth-footer a {
+  color: #6c63ff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-page .auth-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+  .register-page {
+    padding: 30px 15px;
+  }
+
+  .register-page .auth-card {
+    padding: 25px 20px;
+  }
+}
