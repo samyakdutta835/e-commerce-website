@@ -1,172 +1,53 @@
-# 🛍️ ShopEase – E-Commerce Platform
+# ShopEase — Frontend E-commerce Demo
 
-ShopEase is a modern, responsive e-commerce frontend built with React and Vite. It provides a smooth online shopping experience with product browsing, search, filtering, cart management, wishlist, and checkout functionality.
+ShopEase is a React + Vite storefront demonstrating a typical shopping journey: browse products, filter a catalogue, save favourites, manage a cart, register/sign in, and place a demo cash-on-delivery order.
 
-## ✨ Features
+## Getting started
 
-- 🏠 Modern and responsive homepage
-- 🛒 Product browsing and product details
-- 🔍 Product search and category filtering
-- ↕️ Product sorting and price filtering
-- ❤️ Wishlist management
-- 🛍️ Shopping cart with quantity management
-- 💳 Checkout interface and order summary
-- 👤 User registration and login interface
-- 📦 Order confirmation and order history
-- 📱 Responsive design for mobile, tablet, and desktop
-- 💾 Browser-based demo data persistence
-
-## 🛠️ Tech Stack
-
-- **Frontend:** React 19
-- **Build Tool:** Vite
-- **Routing:** React Router
-- **Styling:** CSS3
-- **Language:** JavaScript (JSX)
-- **Notifications:** React Hot Toast
-- **Code Quality:** ESLint
-
-## 📸 Project Preview
-
-The application includes a homepage, product catalogue, product details, shopping cart, wishlist, checkout, authentication, and profile pages.
-
-## 🚀 Getting Started
-
-Follow these instructions to run the project locally.
-
-### Prerequisites
-
-- Node.js (LTS recommended)
-- npm
-- Git
-
-### 1. Clone the repository
-
-```bash
-git clone <YOUR_REPOSITORY_URL>
-```
-
-### 2. Navigate to the project directory
-
-```bash
-cd e-commerce-website
-```
-
-### 3. Install dependencies
+Requirements: Node.js 20.19+ or 22.12+ and npm.
 
 ```bash
 npm install
-```
-
-### 4. Start the development server
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal to access ShopEase.
+Open the local URL printed by Vite.
 
-## 📂 Project Structure
+## Available scripts
 
-```text
-e-commerce-website/
-│
-├── public/
-│   ├── favicon.png
-│   ├── favicon.svg
-│   └── product-placeholder.svg
-│
-├── src/
-│   ├── components/
-│   │   ├── Navbar.jsx
-│   │   ├── Footer.jsx
-│   │   ├── Hero.jsx
-│   │   ├── ProductCard.jsx
-│   │   ├── CategoryCard.jsx
-│   │   └── CartItem.jsx
-│   │
-│   ├── context/
-│   │   ├── AuthContext.jsx
-│   │   ├── CartContext.jsx
-│   │   ├── OrderContext.jsx
-│   │   └── WishlistContext.jsx
-│   │
-│   ├── data/
-│   │   └── products.js
-│   │
-│   ├── pages/
-│   │   ├── Home.jsx
-│   │   ├── Shop.jsx
-│   │   ├── Product.jsx
-│   │   ├── Cart.jsx
-│   │   ├── Wishlist.jsx
-│   │   ├── Checkout.jsx
-│   │   ├── Login.jsx
-│   │   ├── Register.jsx
-│   │   ├── Profile.jsx
-│   │   └── OrderSuccess.jsx
-│   │
-│   ├── utils/
-│   │   └── storage.js
-│   │
-│   ├── App.jsx
-│   ├── App.css
-│   ├── index.css
-│   └── main.jsx
-│
-├── .gitignore
-├── index.html
-├── package.json
-├── package-lock.json
-└── README.md
+```bash
+npm run dev      # start the development server
+npm run build    # create a production build
+npm run preview  # preview the production build
+npm run lint     # run ESLint
 ```
 
-## 📜 Available Scripts
+## Main features
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | Build production files |
-| `npm run preview` | Preview production build |
-| `npm run lint` | Run ESLint checks |
+- Responsive homepage and product catalogue
+- Category, search, price, rating, and sort filters
+- Product detail pages with stock-aware quantity controls
+- Cart and wishlist persisted in browser localStorage
+- Shared shipping calculation: ₹99 below ₹999; free shipping at ₹999 and above
+- Demo registration/login using PBKDF2 password hashing in the browser
+- Cash-on-delivery demo checkout and local order history
+- Order confirmation and profile order history
 
-## ⚠️ Project Limitations
+## Important: frontend demonstration only
 
-ShopEase is currently a frontend-only demonstration project.
+This repository contains **only a frontend**. It does not have a server, database, real authentication, inventory service, email service, or payment gateway. Browser localStorage can be edited by the user and must not be treated as a secure source of truth. The PBKDF2 hashing here avoids storing newly created passwords as plain text, but it does **not** make client-side authentication production-secure.
 
-- Authentication is not connected to a production backend.
-- Product information is maintained in frontend data.
-- Cart, wishlist, and order information use browser-side persistence.
-- No real payment gateway is integrated.
-- No server-side inventory or order management is available.
+Before launching this as a real store, connect a backend that validates users, sessions, catalogue prices, inventory, addresses, orders, and shipping costs. Add server-side authorization, secure password handling, rate limiting, email verification, and a trusted payment provider. Do not collect real card details in this frontend.
 
-Do not use real passwords, payment details, or sensitive personal information with the demo application.
+The newsletter demo stores the entered email address locally in the current browser only; it does not send an email or create a mailing-list subscription.
 
-## 🤝 Contributing
+## Project layout
 
-Contributions are welcome!
-
-1. Fork the repository.
-2. Create a new branch:
-
-   ```bash
-   git checkout -b feature/your-feature
-   ```
-
-3. Commit your changes:
-
-   ```bash
-   git commit -m "feat: add your feature"
-   ```
-
-4. Push your branch:
-
-   ```bash
-   git push origin feature/your-feature
-   ```
-
-5. Open a Pull Request.
-
-## 📄 License
-
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+```text
+src/
+  components/   Reusable navigation, footer, product, and cart components
+  context/      Auth, cart, wishlist, and order state
+  data/         Sample product catalogue
+  pages/        Route-level screens
+  utils/        Browser storage and currency helpers
+```
