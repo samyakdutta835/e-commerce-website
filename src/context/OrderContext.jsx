@@ -9,7 +9,9 @@ export function OrderProvider({ children }) {
     return Array.isArray(saved) ? saved : [];
   });
 
-  useEffect(() => writeStorage("orders", orders), [orders]);
+  useEffect(() => {
+    writeStorage("orders", orders);
+  }, [orders]);
 
   const addOrder = (order) => {
     const newOrder = {

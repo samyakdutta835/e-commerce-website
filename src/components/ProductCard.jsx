@@ -15,8 +15,8 @@ function ProductCard({ product }) {
     : 0;
 
   const handleAddToCart = () => {
-    addToCart(product);
-    toast.success(`${product.name} added to your cart.`);
+    if (addToCart(product)) toast.success(`${product.name} added to your cart.`);
+    else toast.error(`${product.name} is out of stock.`);
   };
   const handleWishlist = () => {
     if (saved) {
@@ -50,7 +50,7 @@ function ProductCard({ product }) {
           <span className="current-price">{formatCurrency(product.price)}</span>
           {product.oldPrice > product.price && <span className="old-price">{formatCurrency(product.oldPrice)}</span>}
         </div>
-        <button type="button" className="add-cart-button" onClick={handleAddToCart} disabled={product.stock === 0}>
+        <button type="button" className="add-cart-button" onClick={handleAddToCart} disabled={Number(product.stock) < 1}>
           <FaShoppingCart />{product.stock === 0 ? "Out of Stock" : "Add to Cart"}
         </button>
       </div>

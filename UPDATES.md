@@ -34,5 +34,13 @@
 - Added mobile navigation search, keyboard focus styles, reduced-motion support, and accessible labels.
 - Replaced dead footer destinations/social placeholders with working in-app destinations or decorative icons.
 
+## Step 6 — Repository and release readiness
+- Fixed lint configuration for context modules that intentionally export providers and hooks.
+- Made cart persistence discard malformed prices and items with no available stock; cart actions now reject sold-out items.
+- Made browser storage removal resilient when storage is unavailable, and stopped registration from reporting success when account data cannot be saved.
+- Added a skip link, social sharing metadata, and early font connections.
+- Added GitHub Actions lint/build checks, EditorConfig defaults, and Vercel SPA route rewrites.
+- Expanded setup and deployment guidance, including the frontend-only production limitations.
+
 ## Important limitation
 This remains a frontend-only demonstration. Local storage is user-editable and must not be treated as a secure database or authentication system. Password hashing in the browser does not make client-side auth production safe. Real catalogue, stock, orders, shipping, email, authentication, and payments must be enforced by a backend before launch.

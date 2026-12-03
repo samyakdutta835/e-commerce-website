@@ -28,7 +28,9 @@ function App() {
 
       <Navbar />
 
-      <div className="main-content">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+
+      <div id="main-content" className="main-content" tabIndex="-1">
 
         <Routes>
 

@@ -30,8 +30,8 @@ function Product() {
   const setSafeQuantity = (value) => setQuantity(Math.min(stock || 1, Math.max(1, value)));
 
   const handleAddToCart = () => {
-    addToCart(product, quantity);
-    toast.success(`${product.name} added to your cart.`);
+    if (addToCart(product, quantity)) toast.success(`${product.name} added to your cart.`);
+    else toast.error(`${product.name} is out of stock.`);
   };
 
   const handleBuyNow = () => {

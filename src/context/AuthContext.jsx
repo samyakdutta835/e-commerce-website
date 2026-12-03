@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { readStorage, writeStorage } from "../utils/storage";
+import { readStorage, removeStorage, writeStorage } from "../utils/storage";
 
 const AuthContext = createContext(null);
 
@@ -42,7 +42,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (user) writeStorage("user", user);
-    else localStorage.removeItem("user");
+    else removeStorage("user");
   }, [user]);
 
   const register = async (name, email, password) => {
@@ -60,7 +60,9 @@ export function AuthProvider({ children }) {
       const salt = createSalt();
       const passwordHash = await hashPassword(password, salt);
       const newUser = { id: globalThis.crypto.randomUUID?.() || String(Date.now()), name: name.trim(), email: cleanEmail, passwordHash, salt };
-      writeStorage("users", [...users, newUser]);
+      if (!writeStorage("users", [...users, newUser])) {
+        return { success: false, message: "Unable to save this demo account in browser storage." };
+      }
       const safeUser = getSafeUser(newUser);
       setUser(safeUser);
       return { success: true, message: "Account created successfully!" };
