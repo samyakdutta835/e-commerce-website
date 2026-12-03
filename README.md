@@ -33,7 +33,7 @@ GitHub Actions runs lint and build for pushes and pull requests. The Vercel conf
 - Cart, wishlist, shared shipping calculations, and local order history
 - Demo sign-in and registration using browser storage
 - Cash-on-delivery demo checkout; online payments are intentionally disabled
-- Keyboard focus styles, reduced-motion support, and a skip link
+- Persistent light/dark theme toggle, keyboard focus styles, reduced-motion support, and a skip link
 
 ## Before launching a real store
 

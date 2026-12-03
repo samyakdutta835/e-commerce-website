@@ -42,5 +42,10 @@
 - Added GitHub Actions lint/build checks, EditorConfig defaults, and Vercel SPA route rewrites.
 - Expanded setup and deployment guidance, including the frontend-only production limitations.
 
+## Step 7 — Theme and newsletter refresh
+- Added persistent light and dark themes with desktop and mobile controls and a pre-render theme restore.
+- Added shared surface, text, and border tokens so catalogue, account, cart, and checkout screens follow the active theme.
+- Reworked newsletter contrast and input styling so the message and signup form remain readable.
+
 ## Important limitation
 This remains a frontend-only demonstration. Local storage is user-editable and must not be treated as a secure database or authentication system. Password hashing in the browser does not make client-side auth production safe. Real catalogue, stock, orders, shipping, email, authentication, and payments must be enforced by a backend before launch.

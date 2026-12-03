@@ -9,9 +9,11 @@ import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import { AuthProvider } from "./context/AuthContext";
 import { OrderProvider } from "./context/OrderContext";
+import { ThemeProvider } from "./context/ThemeContext";
 
 import "./index.css";
 import "./polish.css";
+import "./theme.css";
 
 
 createRoot(
@@ -21,6 +23,7 @@ createRoot(
 
     <BrowserRouter>
 
+      <ThemeProvider>
       <AuthProvider>
 
         <CartProvider>
@@ -62,6 +65,7 @@ createRoot(
         </CartProvider>
 
       </AuthProvider>
+      </ThemeProvider>
 
     </BrowserRouter>
 
