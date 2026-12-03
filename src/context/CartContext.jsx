@@ -4,27 +4,6 @@ import { calculateCartTotals, getAvailableStock, normaliseCart } from "../utils/
 export { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_FEE } from "../utils/cart";
 
 const CartContext = createContext(null);
-<<<<<<< HEAD
-=======
-export const FREE_SHIPPING_THRESHOLD = 999;
-export const STANDARD_SHIPPING_FEE = 99;
-
-function normaliseCart(items) {
-  if (!Array.isArray(items)) return [];
-  return items
-    .filter((item) => item && item.id != null && Number.isFinite(Number(item.price)) && Number(item.price) >= 0)
-    .map((item) => {
-      const stock = Number.isFinite(Number(item.stock)) ? Math.max(0, Math.floor(Number(item.stock))) : 99;
-      return { ...item, quantity: Math.min(stock, Math.max(1, Math.floor(Number(item.quantity) || 1))) };
-    })
-    .filter((item) => item.quantity > 0);
-}
-
-function getAvailableStock(product) {
-  const stock = Number(product.stock);
-  return Number.isFinite(stock) ? Math.max(0, Math.floor(stock)) : 99;
-}
->>>>>>> 2e5b1888adb498a632a985af6b8a4f4127839334
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(() => normaliseCart(readStorage("cart", [])));

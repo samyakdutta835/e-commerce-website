@@ -1,9 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { readStorage, removeStorage, writeStorage } from "../utils/storage";
-<<<<<<< HEAD
 import { normaliseEmail } from "../utils/account";
-=======
->>>>>>> 2e5b1888adb498a632a985af6b8a4f4127839334
 
 const AuthContext = createContext(null);
 
