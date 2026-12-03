@@ -20,11 +20,19 @@ Vite prints the local URL. The sample catalogue uses product images hosted by Un
 ```bash
 npm run dev      # start the development server
 npm run lint     # check JavaScript and JSX with ESLint
+<<<<<<< HEAD
+npm test         # run cart, shipping, and checkout validation checks
+=======
+>>>>>>> 2e5b1888adb498a632a985af6b8a4f4127839334
 npm run build    # create the production bundle in dist/
 npm run preview  # serve the production bundle locally
 ```
 
+<<<<<<< HEAD
+GitHub Actions runs lint, tests, and build for pushes and pull requests. The Vercel configuration builds the Vite app and rewrites client-side routes to `index.html`, so product, cart, and account URLs work when opened directly.
+=======
 GitHub Actions runs lint and build for pushes and pull requests. The Vercel configuration builds the Vite app and rewrites client-side routes to `index.html`, so product, cart, and account URLs work when opened directly.
+>>>>>>> 2e5b1888adb498a632a985af6b8a4f4127839334
 
 ## What you can explore
 

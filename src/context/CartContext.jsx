@@ -1,7 +1,11 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { readStorage, writeStorage } from "../utils/storage";
+import { calculateCartTotals, getAvailableStock, normaliseCart } from "../utils/cart";
+export { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_FEE } from "../utils/cart";
 
 const CartContext = createContext(null);
+<<<<<<< HEAD
+=======
 export const FREE_SHIPPING_THRESHOLD = 999;
 export const STANDARD_SHIPPING_FEE = 99;
 
@@ -20,6 +24,7 @@ function getAvailableStock(product) {
   const stock = Number(product.stock);
   return Number.isFinite(stock) ? Math.max(0, Math.floor(stock)) : 99;
 }
+>>>>>>> 2e5b1888adb498a632a985af6b8a4f4127839334
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(() => normaliseCart(readStorage("cart", [])));
@@ -68,9 +73,7 @@ export function CartProvider({ children }) {
 
   const clearCart = () => setCartItems([]);
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
-  const cartTotal = cartItems.reduce((total, item) => total + Number(item.price) * item.quantity, 0);
-  const shippingCost = cartTotal === 0 || cartTotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
-  const orderTotal = cartTotal + shippingCost;
+  const { subtotal: cartTotal, shipping: shippingCost, total: orderTotal } = calculateCartTotals(cartItems);
 
   return <CartContext.Provider value={{
     cartItems, cartCount, cartTotal, shippingCost, orderTotal,

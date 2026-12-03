@@ -6,6 +6,7 @@ import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 import { useOrders } from "../context/OrderContext";
 import { formatCurrency } from "../utils/storage";
+import { validateDeliveryInfo } from "../utils/checkout";
 import "./Checkout.css";
 
 function Checkout() {
@@ -41,15 +42,16 @@ function Checkout() {
       navigate("/shop");
       return;
     }
-    if (Object.values(shippingInfo).some((value) => !String(value).trim())) {
+    const deliveryError = validateDeliveryInfo(shippingInfo);
+    if (deliveryError === "incomplete") {
       toast.error("Please complete every delivery field.");
       return;
     }
-    if (!/^[0-9]{10}$/.test(shippingInfo.phone.trim())) {
+    if (deliveryError === "phone") {
       toast.error("Enter a valid 10-digit phone number.");
       return;
     }
-    if (!/^[0-9]{6}$/.test(shippingInfo.pincode.trim())) {
+    if (deliveryError === "pincode") {
       toast.error("Enter a valid 6-digit PIN code.");
       return;
     }
