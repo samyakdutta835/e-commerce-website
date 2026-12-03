@@ -16,6 +16,7 @@ import {
 import toast from "react-hot-toast";
 
 import { useAuth } from "../context/AuthContext";
+import { isValidDemoPassword } from "../utils/account";
 
 import "./Register.css";
 
@@ -66,7 +67,7 @@ function Register() {
     }
 
 
-    if (password.length < 8) {
+    if (!isValidDemoPassword(password)) {
       toast.error("Password must contain at least 8 characters.");
       return;
     }

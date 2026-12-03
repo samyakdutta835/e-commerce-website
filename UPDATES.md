@@ -47,5 +47,12 @@
 - Added shared surface, text, and border tokens so catalogue, account, cart, and checkout screens follow the active theme.
 - Reworked newsletter contrast and input styling so the message and signup form remain readable.
 
+<<<<<<< HEAD
+## Step 8 — Frontend checks
+- Added dependency-free automated checks for cart normalization, stock limits, shipping totals, account input rules, and checkout delivery validation.
+- Added the test command to the local scripts and GitHub Actions quality workflow.
+
+=======
+>>>>>>> 2e5b1888adb498a632a985af6b8a4f4127839334
 ## Important limitation
 This remains a frontend-only demonstration. Local storage is user-editable and must not be treated as a secure database or authentication system. Password hashing in the browser does not make client-side auth production safe. Real catalogue, stock, orders, shipping, email, authentication, and payments must be enforced by a backend before launch.
