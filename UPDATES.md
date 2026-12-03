@@ -34,5 +34,18 @@
 - Added mobile navigation search, keyboard focus styles, reduced-motion support, and accessible labels.
 - Replaced dead footer destinations/social placeholders with working in-app destinations or decorative icons.
 
+## Step 6 — Repository and release readiness
+- Fixed lint configuration for context modules that intentionally export providers and hooks.
+- Made cart persistence discard malformed prices and items with no available stock; cart actions now reject sold-out items.
+- Made browser storage removal resilient when storage is unavailable, and stopped registration from reporting success when account data cannot be saved.
+- Added a skip link, social sharing metadata, and early font connections.
+- Added GitHub Actions lint/build checks, EditorConfig defaults, and Vercel SPA route rewrites.
+- Expanded setup and deployment guidance, including the frontend-only production limitations.
+
+## Step 7 — Theme and newsletter refresh
+- Added persistent light and dark themes with desktop and mobile controls and a pre-render theme restore.
+- Added shared surface, text, and border tokens so catalogue, account, cart, and checkout screens follow the active theme.
+- Reworked newsletter contrast and input styling so the message and signup form remain readable.
+
 ## Important limitation
 This remains a frontend-only demonstration. Local storage is user-editable and must not be treated as a secure database or authentication system. Password hashing in the browser does not make client-side auth production safe. Real catalogue, stock, orders, shipping, email, authentication, and payments must be enforced by a backend before launch.

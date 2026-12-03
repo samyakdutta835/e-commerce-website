@@ -18,4 +18,11 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    files: ['src/context/*.jsx'],
+    rules: {
+      // Context modules intentionally export both their provider and consumer hook.
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])

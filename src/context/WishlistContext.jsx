@@ -9,7 +9,9 @@ export function WishlistProvider({ children }) {
     return Array.isArray(saved) ? saved : [];
   });
 
-  useEffect(() => writeStorage("wishlist", wishlistItems), [wishlistItems]);
+  useEffect(() => {
+    writeStorage("wishlist", wishlistItems);
+  }, [wishlistItems]);
   const addToWishlist = (product) => setWishlistItems((items) => items.some((item) => item.id === product.id) ? items : [...items, product]);
   const removeFromWishlist = (productId) => setWishlistItems((items) => items.filter((item) => item.id !== productId));
   const isInWishlist = (productId) => wishlistItems.some((item) => item.id === productId);

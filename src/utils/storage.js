@@ -10,8 +10,20 @@ export function readStorage(key, fallback) {
 export function writeStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch (error) {
     console.error(`Unable to save ${key} in local storage.`, error);
+    return false;
+  }
+}
+
+export function removeStorage(key) {
+  try {
+    localStorage.removeItem(key);
+    return true;
+  } catch (error) {
+    console.error(`Unable to remove ${key} from local storage.`, error);
+    return false;
   }
 }
 

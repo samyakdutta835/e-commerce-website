@@ -2,16 +2,19 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { FaShoppingCart, FaHeart, FaUser, FaBars, FaTimes, FaSignOutAlt } from "react-icons/fa";
 import { FiSearch } from "react-icons/fi";
+import { FaMoon, FaSun } from "react-icons/fa";
 import toast from "react-hot-toast";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 import { useAuth } from "../context/AuthContext";
+import { useTheme } from "../context/ThemeContext";
 import "./Navbar.css";
 
 function Navbar() {
   const { cartCount } = useCart();
   const { wishlistCount } = useWishlist();
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -59,6 +62,9 @@ function Navbar() {
         </form>
 
         <div className="navbar-actions">
+          <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
+            {theme === "dark" ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
+          </button>
           <Link to="/wishlist" className="navbar-icon-wrapper" aria-label={`Wishlist${wishlistCount ? `, ${wishlistCount} items` : ""}`}>
             <FaHeart className="navbar-icon" />
             {wishlistCount > 0 && <span className="navbar-badge">{wishlistCount}</span>}
@@ -91,6 +97,9 @@ function Navbar() {
         <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
         <NavLink to="/shop" onClick={closeMenu}>Shop</NavLink>
         <NavLink to="/wishlist" onClick={closeMenu}><FaHeart /> Wishlist ({wishlistCount})</NavLink>
+        <button type="button" className="mobile-theme-toggle" onClick={() => { toggleTheme(); closeMenu(); }}>
+          {theme === "dark" ? <FaSun /> : <FaMoon />} Switch to {theme === "dark" ? "light" : "dark"} mode
+        </button>
         {user ? <>
           <NavLink to="/profile" onClick={closeMenu}><FaUser /> My Profile</NavLink>
           <button type="button" onClick={handleLogout}><FaSignOutAlt /> Sign Out</button>

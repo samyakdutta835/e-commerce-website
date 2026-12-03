@@ -31,10 +31,7 @@
 
   text-align: center;
 
-  background:
-    linear-gradient(135deg,
-      #6c63ff,
-      #574fd6);
+  background: linear-gradient(135deg, #20283d, #34336b);
 
   border-radius: 20px;
 
@@ -101,7 +98,7 @@
 
   margin: 0 auto 28px;
 
-  color: rgba(255, 255, 255, 0.85);
+  color: #e2e7f3;
 
   font-size: 14px;
 
@@ -122,6 +119,8 @@
   display: flex;
 
   background-color: #ffffff;
+  border: 1px solid rgba(255,255,255,.45);
+  box-shadow: 0 12px 34px rgba(11,17,31,.22);
 
   border-radius: 8px;
 
@@ -142,6 +141,7 @@
   background-color: transparent;
 
   color: #333333;
+  color-scheme: light;
 
   font-family: inherit;
 
@@ -164,7 +164,7 @@
 
   border: none;
 
-  background-color: #1f2937;
+  background-color: #6257e8;
 
   color: #ffffff;
 
@@ -179,7 +179,7 @@
 }
 
 .newsletter-form button:hover {
-  background-color: #111827;
+  background-color: #4d42d1;
 }
 
 
